@@ -1040,62 +1040,79 @@
     </main>
     <!-- main-area-end -->
     <!-- footer -->
-    <footer
-      class="footer-bg footer-p"
-      style="
-        background-image: url(img/footer_bg_img.jpg);
-        background-size: cover;
-      "
-    >
-      <div class="footer-top">
-        <div class="container">
-          <div class="row justify-content-between">
-            <div class="col-xl-12 col-lg-12 col-sm-12 text-center">
-              <div class="footer-widget pt-120 mb-30">
-                <div class="logo mb-35">
-                  <a href="#"><img src="img/footer_logo.png" alt="logo" /></a>
-                </div>
-                <div class="footer-text mb-20">
-                  <p>
-                    The issue with any content strategy is time. Time to sit
-                    down and think about what kind of content should be created,
-                    time to stop and write, or record, edit and publish, and
-                    time to engage with your audience to promote the content you
-                    created.
-                  </p>
-                </div>
-                <div class="footer-social">
-                  <a href="#"><i class="fab fa-facebook-f"></i></a>
-                  <a href="#"><i class="fab fa-twitter"></i></a>
-                  <a href="#"><i class="fab fa-instagram"></i></a>
-                  <a href="#"><i class="fab fa-google-plus-g"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
+   <footer id="footer" class="ef-footer" style="background-image:url('img/footer_bg_img.jpg')">
+  <div class="ef-footer__overlay"></div>
+
+  <div class="container">
+    <div class="row ef-footer__top">
+      <!-- Coluna 1: Marca -->
+      <div class="col-lg-4 col-md-12 text-center text-lg-left mb-40">
+        <a href="#home" class="ef-footer__logo">
+          <img src="img/logo/logo.png" alt="Camarote Espaço Folia" />
+        </a>
+        <p class="ef-footer__about">
+          Camarote institucional da PMBA nos circuitos <strong>Dodô</strong> e <strong>Osmar</strong>.
+          Segurança, conforto e a melhor vista do trio no Carnaval de Salvador.
+        </p>
+        <div class="ef-footer__social">
+          <!-- Ajuste/complete os links reais -->
+          <a href="https://instagram.com/camaroteespacofolia" target="_blank" rel="noopener" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
         </div>
       </div>
-      <div class="copyright-wrap pb-120">
-        <div class="container">
-          <div class="row">
-            <div class="col-12">
-              <div class="copyright-text text-center">
-                <div class="footer-link">
-                  <ul>
-                    <li><a href="#">About</a></li>
-                    <li><a href="#">Eventime</a></li>
-                    <li><a href="#">Blog</a></li>
-                    <li><a href="#">Contact</a></li>
-                    <li><a href="#">Tickets</a></li>
-                    <li><a href="#">Venue</a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
+
+      <!-- Coluna 2: Navegação rápida -->
+      <div class="col-lg-4 col-md-6 mb-40">
+        <h5 class="ef-footer__title">Navegação</h5>
+        <ul class="ef-footer__links">
+          <li><a href="#home" class="nav-link">Início</a></li>
+          <li><a href="#sobre" class="nav-link">Sobre</a></li>
+          <li><a href="#baile-infantil" class="nav-link">Baile Infantil</a></li>
+          <li><a href="#inscricoes" class="nav-link">Inscrições</a></li>
+          <li><a href="#infor" class="nav-link">Mais informações</a></li>
+          <li><a href="#galeria" class="nav-link">Galeria</a></li>
+        </ul>
+      </div>
+
+      <!-- Coluna 3: Informações -->
+      <div class="col-lg-4 col-md-6 mb-40">
+        <h5 class="ef-footer__title">Informações</h5>
+        <ul class="ef-footer__info">
+          <li><i class="far fa-calendar-alt"></i> 12–17 fevereiro 2026</li>
+          <li><i class="fas fa-map-marker-alt"></i> Barra/Ondina (Dodô) • Centro (Osmar)</li>
+          <li><i class="far fa-clock"></i> Abertura 14/02 • Programação durante todo o Carnaval</li>
+        </ul>
+
+        <!-- CTA opcional -->
+        <a href="#inscricoes" class="ef-footer__cta btn">
+          <i class="far fa-ticket-alt"></i> Inscreva-se
+        </a>
+      </div>
+    </div>
+
+    <!-- Linha inferior -->
+    <div class="ef-footer__bottom">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-left">
+          <p class="ef-footer__copy">
+            © <span data-year></span> Espaço Folia — Projeto institucional da PMBA.
+          </p>
+        </div>
+        <div class="col-md-6 text-center text-md-right">
+          <ul class="ef-footer__bottom-links">
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#infor">Regras de Acesso</a></li>
+            <li><a href="#inscricoes">Inscrições</a></li>
+          </ul>
         </div>
       </div>
-    </footer>
+    </div>
+  </div>
+</footer>
+
     <!-- footer-end -->
 
     <!-- JS here -->
@@ -1435,6 +1452,9 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 </script>
 
+<script>
+  document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+</script>
 
 
 </body>
