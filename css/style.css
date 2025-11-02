@@ -475,7 +475,9 @@ label {
 }
 .sticky-menu {
   box-shadow: 0 0 60px 0 rgba(0, 0, 0, 0.07);
-  z-index: 9999;
+  position: sticky; /* ou fixed, se preferir a barra sempre fixa */
+  z-index: 10000;
+  isolation: isolate; /* cria um stacking context só do header */
   background: #ff8529;
 
   -webkit-animation: 300ms ease-in-out 0s normal none 1 running fadeInDown;
@@ -488,8 +490,21 @@ label {
 #mobile-menu {
   display: none;
 }
+
+/* 1) container global (full width + gutters padrão) */
+.container {
+  width: 100%;
+  max-width: none;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+/* 2) container do header (remover limite de 1520px) */
 .menu-area .container {
-  max-width: 1520px;
+  width: 100%;
+  max-width: none;
+  padding-left: 15px;
+  padding-right: 15px;
 }
 .second-header {
   border: none;
@@ -500,8 +515,7 @@ label {
 }
 .second-menu {
   position: relative;
-  z-index: 9;
-  margin-bottom: -120px;
+  z-index: 10000;
   padding: 0px 2px;
   margin-top: 0;
 }
@@ -632,57 +646,6 @@ label {
 .off-logo {
   display: none;
 }
-/* conterdown */
-.timer {
-  margin: 0 0 45px;
-  font-family: sans-serif;
-  color: #fff;
-  display: inline-block;
-  font-weight: 100;
-  text-align: center;
-  font-size: 30px;
-}
-.timer .timer-outer {
-  padding: 20px;
-  border-radius: 3px;
-  display: inline-block;
-  font-size: 26px;
-  font-weight: 400;
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  margin-right: 15px;
-  font-size: 34px;
-  font-weight: bold;
-  font-family: Montserrat;
-}
-.timer .smalltext {
-  color: #fff;
-  font-size: 12px;
-  display: block;
-  padding: 0;
-  font-family: "Karla", sans-serif;
-  width: auto;
-}
-.timer #time-up {
-  margin: 8px 0 0;
-  text-align: left;
-  font-size: 14px;
-  color: #000000;
-  letter-spacing: 1px;
-}
-.bdr1 {
-  background: url("../img/count-bg1.png");
-}
-.bdr2 {
-  background: url("../img/count-bg2.png");
-}
-.bdr3 {
-  background: url("../img/count-bg3.png");
-}
-.bdr4 {
-  background: url(../img/count-bg4.png);
-}
 
 /* breadcrumb */
 .breadcrumb-area {
@@ -756,9 +719,25 @@ label {
   color: #fff;
   font-weight: bold;
 }
+
+@media (max-width: 575.98px) {
+  .slider-bg,
+  .slider-area.slider-bg.second-slider-bg,
+  .slider-bg4 {
+    min-height: auto !important; /* “apaga” o min-height no mobile */
+    height: auto !important;
+  }
+
+  /* dá respiro com padding em vez de altura fixa */
+  .second-slider-content {
+    padding-top: 100px !important;
+    padding-bottom: 40px;
+  }
+}
+
 /* 3. slider */
 .slider-bg {
-  min-height: 1000px !important;
+  min-height: 100% !important;
   background-position: center;
   background-size: cover;
   position: relative;
@@ -880,42 +859,7 @@ label {
 .slider-bg3 .slider-content ul li:last-child::after {
   display: none;
 }
-.slider-bg3 .timer .timer-outer {
-  width: auto;
-  height: auto;
-  font-size: 60px;
-  text-align: left;
-}
-.slider-bg3 .bdr1 {
-  background: none;
-}
-.slider-bg3 .bdr1 span {
-  color: #ff5dcb;
-}
-.slider-bg3 .bdr2 {
-  background: none;
-}
-.slider-bg3 .bdr2 span {
-  color: #66cbff;
-}
-.slider-bg3 .bdr3 {
-  background: none;
-}
-.slider-bg3 .bdr3 span {
-  color: #58b658;
-}
-.slider-bg3 .bdr4 {
-  background: none;
-}
-.slider-bg3 .bdr4 span {
-  color: #ff8529;
-}
-.slider-bg3 .slick-list {
-  overflow: inherit;
-}
-.slider-bg4 {
-  min-height: 700px !important;
-}
+
 .booking-form {
   float: right;
   background: #fff;
@@ -1227,7 +1171,7 @@ label {
   margin-bottom: 20px;
   background: transparent;
   width: auto;
-  text-align: left;
+  text-align: center;
 }
 .s-about-content p {
   margin-bottom: 15px;
@@ -4467,7 +4411,7 @@ cite {
   font-weight: bold;
   display: inline-block;
   border-radius: 3px;
-  color: #7886a0;
+  color: #fff;
   margin-bottom: 10px;
 }
 .post__tag ul li a:hover {
@@ -4487,7 +4431,7 @@ cite {
 .post__share ul li a {
   font-size: 18px;
   display: inline-block;
-  color: #b5becc;
+  color: #fff;
 }
 .post__share ul li a:hover {
   color: #ff007a;
@@ -4593,7 +4537,7 @@ cite {
 }
 .avatar__info-social a {
   font-size: 12px;
-  color: #9498b6;
+  color: #fff;
   display: inline-block;
   margin: 0 5px;
 }
@@ -4624,7 +4568,7 @@ cite {
 }
 .single__comment.children .avatar-name h6 i {
   font-size: 12px;
-  color: #cacfef;
+  color: #fff;
   margin-left: 20px;
 }
 .comment-text {
@@ -4644,7 +4588,7 @@ cite {
 .comment-author-admin .avatar-name h6 i {
   font-size: 12px;
   display: inline-block;
-  color: #cacfef;
+  color: #fff;
   margin-left: 20px;
 }
 
@@ -4835,11 +4779,11 @@ cite {
   color: #ffffff;
   background: #ff007a;
 }
-/* 17. f-cta */
+/* 4) faixa de CTA com margem fixa — zera para ocupar 100% */
 .f-cta-area {
   background: #fff;
-  margin-left: 260px;
-  margin-right: 260px;
+  margin-left: 0;
+  margin-right: 0;
   position: relative;
   top: -70px;
   box-shadow: 0 -3px 65px 0 rgba(0, 0, 0, 0.09);
@@ -5156,7 +5100,7 @@ cite {
   border-top: 3px solid #ff007a;
 }
 .footer-text p {
-  color: #ddd;
+  color: #fff;
   margin-bottom: 0;
 }
 .footer-social span {
@@ -6443,10 +6387,15 @@ pre cite {
   background: #d6c4a4;
   padding: 48px 0 64px;
 }
+/* 3) seu wrapper interno (era min(1140px, 94vw)) */
 .ef-container {
-  width: min(1140px, 94vw);
-  margin: 0 auto;
+  max-width: none !important; /* ou remova a linha */
+  width: 100%;
+  margin: 0;
+  padding-left: 15px;
+  padding-right: 15px;
 }
+
 .ef-cards-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -6630,6 +6579,8 @@ pre cite {
 
 /* ====== Cards ====== */
 .ef-cards-wrap {
+  max-width: none !important; /* ou remova a linha */
+  width: 100%;
   background: #fff9f4; /* neutro puxando para o beige */
   padding: 48px 0 64px;
 }
@@ -7071,6 +7022,8 @@ pre cite {
 
 .ef-insc-area {
   background: #111 url("img/counter_bg.jpg") center/cover no-repeat;
+  max-width: none !important; /* ou remova a linha */
+  width: 100%;
   position: relative;
   overflow: hidden;
 }
@@ -7088,6 +7041,7 @@ pre cite {
 }
 .title-inscricoes {
   color: #fff !important;
+  padding: 8px !important;
 }
 
 /* Imagem flutuante */
@@ -7108,6 +7062,7 @@ pre cite {
 
 /* Box de conteúdo */
 .ef-insc-box {
+  max-width: 100% !important;
   background: rgba(0, 0, 0, 0.35);
   border-radius: 18px;
   padding: 28px 32px;
@@ -7135,7 +7090,7 @@ pre cite {
 /* Código / Matricula */
 .ef-insc-area code {
   background: rgba(255, 255, 255, 0.1);
-  padding: 2px 6px;
+  padding: 8px 6px;
   border-radius: 6px;
   color: var(--ef-blue-light);
 }
@@ -7239,7 +7194,8 @@ header.header-active:hover a.nav-link:hover {
 
 #infor .section-title span {
   color: var(--brand-primary);
-  font-weight: 600;
+  font-weight: 900;
+  font-size: 24px;
   letter-spacing: 0.2px;
 }
 #infor .section-title h2 {
@@ -7519,6 +7475,26 @@ header .main-menu ul li > a.active::before {
   width: 100%;
   height: 3px;
   background: var(--ef-orange, #e12454);
+}
+
+/* —— Tamanho da logo no header —— */
+#site-header .logo img {
+  max-height: 56px; /* ajuste fino no desktop */
+  width: auto; /* evita esticar */
+  height: auto; /* mantém proporção */
+}
+
+/* Header um pouco mais compacto (opcional) */
+#header-sticky.menu-area {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* Mobile: um pouco menor */
+@media (max-width: 991px) {
+  #site-header .logo img {
+    max-height: 42px; /* ajuste fino no mobile */
+  }
 }
 
 /* =========================================
@@ -7952,51 +7928,128 @@ html {
   }
 }
 
-/* Botão acima e centralizado */
-.slider-content.second-slider-content .ef-hero-cta {
+/* — Hero CTA — bonito, chamativo e responsivo — */
+.ef-hero-cta {
   display: flex;
   justify-content: center;
-  margin: 0 0 12px;
+  margin-top: 0px;
+  margin-bottom: 18px;
 }
 
-/* Só mostra o botão no mobile */
-.ef-show-mobile {
-  display: none;
+.ef-hero-cta .ef-btn {
+  /* Cores do tema (pode trocar) */
+  --c1: #e12454;
+  --c2: var(--ef-red);
+
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  padding: 14px 26px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  /* truque: borda em degradê + fundo */
+  background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.08),
+        rgba(255, 255, 255, 0.04)
+      )
+      padding-box,
+    linear-gradient(90deg, var(--c1), var(--c2)) border-box;
+
+  color: #fff;
+  text-decoration: none;
+  font: 800 18px/1 "Montserrat", system-ui;
+  letter-spacing: 0.3px;
+
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12) inset,
+    0 12px 28px rgba(0, 0, 0, 0.35),
+    0 0 22px color-mix(in srgb, var(--c1) 40%, transparent);
+
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
-@media (max-width: 991px) {
-  .ef-show-mobile {
-    display: inline-flex;
+
+/* brilho diagonal sutil */
+.ef-hero-cta .ef-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    30deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 60%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.45s ease;
+  pointer-events: none;
+}
+
+/* estados */
+.ef-hero-cta .ef-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18) inset,
+    0 16px 34px rgba(0, 0, 0, 0.45),
+    0 0 28px color-mix(in srgb, var(--c2) 45%, transparent);
+}
+.ef-hero-cta .ef-btn:hover::before {
+  transform: translateX(120%);
+}
+
+.ef-hero-cta .ef-btn:active {
+  transform: translateY(0);
+  filter: brightness(1);
+}
+
+/* acessibilidade */
+.ef-hero-cta .ef-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px #fff,
+    0 0 0 6px color-mix(in srgb, var(--c1) 55%, transparent),
+    0 12px 26px rgba(0, 0, 0, 0.35);
+}
+
+/* Mobile: ocupa mais largura e aumenta área de toque */
+@media (max-width: 575.98px) {
+  .ef-hero-cta .ef-btn {
+    width: auto; /* não ocupa a largura toda */
+    min-width: 180px;
+    padding: 10px 16px;
+    font-size: 16px; /* menor */
+    border-width: 1.5px;
+    letter-spacing: 0.2px;
   }
 }
 
-/* Se não tiver .ef-btn, visual padrão do botão */
-.ef-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 16px;
-  border-radius: 12px;
-  background: var(--ef-orange, #ff8529);
-  color: #fff;
-  text-decoration: none;
-  font-weight: 700;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
-  transition: transform 0.15s ease, background 0.15s ease;
+/* responsivo: ajusta tamanhos */
+@media (max-width: 575.98px) {
+  .ef-inline-infos {
+    font-size: 18px;
+    gap: 14px;
+  }
+  .ef-inline-infos li {
+    white-space: normal;
+  } /* permite quebrar se a tela for muito estreita */
 }
-.ef-btn:hover {
-  transform: translateY(-1px);
+@media (min-width: 992px) {
+  .ef-inline-infos {
+    font-size: 22px;
+    gap: 22px;
+  }
 }
 
-/* Infos lado a lado */
 .slider-content.second-slider-content .ef-inline-infos {
   display: flex;
   gap: 16px 24px;
-  flex-wrap: wrap;
+  flex-wrap: center;
   align-items: center;
   justify-content: center;
   margin: 0 0 10px;
   padding: 0;
   list-style: none;
+  font: 600 20px/1.35 "Karla", system-ui; /* texto maior */
+  color: var(--ef-white);
 }
 .slider-content.second-slider-content .ef-inline-infos li {
   display: flex;
@@ -8004,6 +8057,20 @@ html {
   gap: 8px;
   margin: 0;
   white-space: nowrap;
+}
+
+.ef-inline-infos i {
+  font-size: 1.15em;
+  line-height: 0;
+  transform: translateY(1px);
+  color: var(--ef-orange); /* troque por var(--ef-blue-light) se preferir */
+}
+
+/* separador opcional (•) entre itens */
+.ef-inline-infos li:not(:last-child)::after {
+  content: "•";
+  opacity: 0.6;
+  margin-left: 14px;
 }
 
 /* Título centralizado */
@@ -8264,5 +8331,99 @@ html {
   .ef-footer__bottom .text-md-right {
     text-align: center !important;
     margin-top: 8px;
+  }
+}
+
+/* ===== Footer: textos em branco ===== */
+.ef-footer .ef-footer__about,
+.ef-footer .ef-footer__title {
+  color: #fff !important;
+}
+
+/* === HERO (home) — texto à esquerda, imagem à direita === */
+#parallax .hero-figure {
+  position: relative;
+  z-index: 2;
+}
+#parallax .hero-figure img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Esconde a imagem solta do fundo (ss-eight) para não duplicar */
+#parallax .ss-eight {
+  display: none;
+}
+
+/* Empilha no mobile */
+@media (max-width: 991.98px) {
+  #parallax .hero-figure {
+    margin-top: 24px;
+  }
+}
+
+.ef-countdown {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  justify-content: center;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+.ef-countdown__item {
+  min-width: 92px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: saturate(120%) blur(2px);
+}
+.ef-countdown__num {
+  display: block;
+  font: 700 28px/1.1 "Montserrat", system-ui;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+.ef-countdown__label {
+  display: block;
+  margin-top: 6px;
+  font: 500 12px/1 "Karla", system-ui;
+  color: #fff;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+.ef-countdown__done {
+  margin: 8px 0 0;
+  text-align: center;
+  color: #fff;
+  font: 600 14px/1.2 "Karla", system-ui;
+}
+@media (max-width: 575.98px) {
+  .ef-countdown {
+    gap: 8px;
+  }
+  .ef-countdown__item {
+    --bd: rgba(255, 255, 255, 0.35);
+    border: 2px solid var(--bd);
+    box-shadow: 0 0 0 2px var(--bd) inset,
+      0 0 18px color-mix(in srgb, var(--bd) 40%, transparent);
+  }
+
+  /* Dias / Horas / Minutos (use suas cores do tema) */
+  .ef-countdown__item:nth-child(1) {
+    --bd: var(--ef-orange);
+  } /* Dias  */
+  .ef-countdown__item:nth-child(2) {
+    --bd: var(--ef-blue-light);
+  } /* Horas */
+  .ef-countdown__item:nth-child(3) {
+    --bd: var(--ef-red);
+  } /* Min   */
+
+  .ef-countdown__num {
+    font-size: 24px;
   }
 }

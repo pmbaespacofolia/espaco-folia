@@ -134,7 +134,7 @@
           <div class="slider-content second-slider-content">
   <!-- BOTÃO: acima e centralizado | só no mobile -->
   <div class="ef-hero-cta">
-    <a href="#inscricoes" class="ef-btn ef-show-mobile">Inscrições abertas</a>
+    <a href="#inscricoes" class="ef-btn ef-show-mobile">Inscreva-se</a>
   </div>
 
   <!-- infos lado a lado -->
@@ -149,30 +149,22 @@
   </h2>
 
   <!-- countdown em UMA LINHA -->
-  <div countdown class="conterdown wow fadeInDown animated"
-       data-animation="fadeInDown animated" data-delay=".2s"
-       data-date="2026-02-12T00:01:00-03:00">
-    <div class="timer">
-      <div class="timer-outer bdr1">
-        <span class="days" data-days>0</span>
-        <div class="smalltext">Dias</div>
-        <div class="value-bar"></div>
-      </div>
-      <div class="timer-outer bdr2">
-        <span class="hours" data-hours>0</span>
-        <div class="smalltext">Horas</div>
-      </div>
-      <div class="timer-outer bdr3">
-        <span class="minutes" data-minutes>0</span>
-        <div class="smalltext">Minutos</div>
-      </div>
-      <div class="timer-outer bdr4">
-        <span class="seconds" data-seconds>0</span>
-        <div class="smalltext">Segundos</div>
-      </div>
-      <p id="time-up"></p>
-    </div>
+<div class="ef-countdown" data-date="2026-02-12T00:01:00-03:00">
+  <div class="ef-countdown__item">
+    <span class="ef-countdown__num" data-days>00</span>
+    <span class="ef-countdown__label">Dias</span>
   </div>
+  <div class="ef-countdown__item">
+    <span class="ef-countdown__num" data-hours>00</span>
+    <span class="ef-countdown__label">Horas</span>
+  </div>
+  <div class="ef-countdown__item">
+    <span class="ef-countdown__num" data-minutes>00</span>
+    <span class="ef-countdown__label">Minutos</span>
+  </div>
+  <p class="ef-countdown__done" data-time-up></p>
+</div>
+
 </div>
 
         </div>
@@ -200,12 +192,12 @@
                   >
                     <span>sobre</span>
                   </div>
-                  <span
+                  <!--  <span
                     class="wow fadeInUp animated"
                     data-animation="fadeInUp animated"
                     data-delay=".3s"
                     >Carnaval 2026</span
-                  >
+                  > -->  
                   <h2
                     class="wow fadeInUp animated"
                     data-animation="fadeInUp animated"
@@ -384,7 +376,7 @@
         </div>
       </section>
 
-      <!-- sobre o evento - end-->
+      <!- sobre o evento - end-->
 
       
 <!-- BAILE INFANTIL -->
@@ -521,22 +513,22 @@
 
     <!-- INSCRIÇÕES -->
 <section id="inscricoes" class="ef-insc-area pt-120 pb-120">
-  <div class="container">
-    <div class="row align-items-center justify-content-between">
+  <div class="container-fluid px-0">
+    <div class="row g-0 align-items-center mx-0">
 
       <!-- COLUNA ESQUERDA — IMAGEM -->
-      <div class="col-lg-5 col-md-12 mb-40 ef-insc-img-wrap">
+       <div class="col-lg-5 col-md-12 px-0">
         <div class="ef-insc-img wow fadeInLeft" data-animation="fadeInLeft" data-delay=".2s">
           <img src="img/homem-inscricoes.png" alt="Inscrições - PMBA">
         </div>
       </div>
 
       <!-- COLUNA DIREITA — TEXTO -->
-      <div class="col-lg-6 col-md-12 ef-insc-content">
+      <div class="col-lg-7 col-md-12 px-0">
         <div class="about-title second-atitle">
           <div class="text-outline wow fadeInUp" data-delay=".1s"><span></span></div>
 
-          <span class="wow fadeInUp" data-delay=".15s">Carnaval 2026</span>
+          <span class="wow fadeInUp" data-delay=".15s"></span>
           <h2 class="title-inscricoes" data-delay=".2s">Inscrições e Sorteio</h2>
         </div>
 
@@ -585,7 +577,7 @@
     data-paroller-type="foreground"
     data-paroller-direction="horizontal"
   >
-    <h2>Saiba</h2>
+    <h2>Saiba Mais</h2>
   </div>
 
   <div class="container">
@@ -1136,72 +1128,6 @@
     <script src="js/imagesloaded.pkgd.min.js"></script>
     <script src="js/main.js"></script>
 
-<!-- ===== Script relógio ===== -->
-    <script>
-      (function () {
-        const pads = (n) => String(n).padStart(2, "0");
-
-        // Suporta múltiplos timers se existirem
-        document.querySelectorAll("[countdown]").forEach((wrap) => {
-          const dateStr = wrap.getAttribute("data-date");
-          // Dica: prefira ISO ex.: 2026-02-12T18:00:00-03:00
-          const target = new Date(dateStr).getTime();
-
-          const daysEl = wrap.querySelector("[data-days]");
-          const hoursEl = wrap.querySelector("[data-hours]");
-          const minsEl = wrap.querySelector("[data-minutes]");
-          const secsEl = wrap.querySelector("[data-seconds]");
-          const timeUp =
-            wrap.querySelector("#time-up") ||
-            wrap.querySelector("[data-time-up]");
-
-          function tick() {
-            const now = Date.now();
-            let dist = target - now;
-
-            if (isNaN(target)) {
-              if (timeUp) timeUp.textContent = "Data inválida no data-date.";
-              clearInterval(timer);
-              return;
-            }
-
-            if (dist <= 0) {
-              // Zera e mostra mensagem quando chegar ao fim
-              if (daysEl) daysEl.textContent = "00";
-              if (hoursEl) hoursEl.textContent = "00";
-              if (minsEl) minsEl.textContent = "00";
-              if (secsEl) secsEl.textContent = "00";
-              if (timeUp) timeUp.textContent = "Começou! 🎉";
-              clearInterval(timer);
-              return;
-            }
-
-            const d = Math.floor(dist / (1000 * 60 * 60 * 24));
-            dist -= d * 24 * 60 * 60 * 1000;
-            const h = Math.floor(dist / (1000 * 60 * 60));
-            dist -= h * 60 * 60 * 1000;
-            const m = Math.floor(dist / (1000 * 60));
-            dist -= m * 60 * 1000;
-            const s = Math.floor(dist / 1000);
-
-            if (daysEl) daysEl.textContent = pads(d);
-            if (hoursEl) hoursEl.textContent = pads(h);
-            if (minsEl) minsEl.textContent = pads(m);
-            if (secsEl) secsEl.textContent = pads(s);
-
-            // Barra de valor opcional (segundos correndo)
-            const valueBar = wrap.querySelector(".value-bar");
-            if (valueBar) {
-              valueBar.style.width = ((60 - s) / 60) * 100 + "%";
-            }
-          }
-
-          // Primeira atualização imediata e depois a cada segundo
-          tick();
-          const timer = setInterval(tick, 1000);
-        });
-      })();
-    </script>
   
 <!-- ===== Scroll suave e Menu ativo ===== -->
 <script>
@@ -1455,6 +1381,40 @@ document.addEventListener('DOMContentLoaded', function () {
 <script>
   document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 </script>
+
+<script>
+(function(){
+  const pad2 = n => String(n).padStart(2,"0");
+  document.querySelectorAll(".ef-countdown").forEach(wrap=>{
+    const target = new Date(wrap.getAttribute("data-date")).getTime();
+    const daysEl  = wrap.querySelector("[data-days]");
+    const hoursEl = wrap.querySelector("[data-hours]");
+    const minsEl  = wrap.querySelector("[data-minutes]");
+    const doneEl  = wrap.querySelector("[data-time-up]");
+    function tick(){
+      if (isNaN(target)) { if (doneEl) doneEl.textContent = "Data inválida."; return; }
+      let dist = target - Date.now();
+      if (dist <= 0){
+        if (daysEl)  daysEl.textContent  = "00";
+        if (hoursEl) hoursEl.textContent = "00";
+        if (minsEl)  minsEl.textContent  = "00";
+        if (doneEl)  doneEl.textContent  = "Começou! 🎉";
+        return;
+      }
+      const d = Math.floor(dist / 86400000); dist -= d*86400000;
+      const h = Math.floor(dist / 3600000);  dist -= h*3600000;
+      const m = Math.floor(dist / 60000);
+      if (daysEl)  daysEl.textContent  = pad2(d);
+      if (hoursEl) hoursEl.textContent = pad2(h);
+      if (minsEl)  minsEl.textContent  = pad2(m);
+    }
+    tick();
+    // Atualiza a cada 30s (sem segundos na UI, economiza no mobile)
+    setInterval(tick, 30000);
+  });
+})();
+</script>
+
 
 
 </body>
