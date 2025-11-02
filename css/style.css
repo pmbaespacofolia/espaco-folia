@@ -1,3 +1,11 @@
+/* ==========================================================
+   ESPAÇO FOLIA — style.css (versão comentada)
+   Objetivo: Documentar cada módulo/section sem alterar regras.
+   Observações:
+   - Nenhuma propriedade/ordem foi modificada; apenas adicionamos comentários.
+   - Comentários estão em PT-BR e seguem o fluxo do arquivo original.
+   - Use esta versão para manutenção; em produção, mantenha minificado.
+   ========================================================== */
 /*
   Theme Name: Xconsulta - Business & Starup HTML5 Template
   Support: admin@gmail.com
@@ -31,9 +39,11 @@
 
 */
 
+/* SEÇÃO 1 — Estilos base do tema (tipografia, resets, utilitários). */
 /* 1. Theme default css */
 
 /* ====== Tokens do Espaço Folia ====== */
+/* TOKENS DO TEMA — Cores, sombras e variáveis globais do Espaço Folia. */
 :root {
   --ef-red: #d7160f;
   --ef-orange: #ff8529;
@@ -45,6 +55,7 @@
   --ef-white: #ffffff;
   --ef-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
+/* TIPOGRAFIA BASE — Fonte padrão, cor de texto e tamanho base. */
 
 body {
   font-family: "Karla", sans-serif;
@@ -53,6 +64,7 @@ body {
   color: #47759d;
   font-style: normal;
 }
+/* ANIMAÇÃO — Efeito de zoom contínuo para elementos decorativos. */
 .item-zoom-inout {
   -webkit-animation: zoom-inout 3s infinite ease-in-out;
   animation: zoom-inout 3s infinite ease-in-out;
@@ -88,6 +100,7 @@ body {
   }
 }
 
+/* HERO — Texto outline gigante usado como elemento decorativo (background). */
 .text-outline {
   -webkit-text-stroke-color: #d6f1ff;
   -ms-text-stroke-color: #d6f1ff;
@@ -106,16 +119,20 @@ body {
   font-size: 198px;
   font-weight: bold;
 }
+/* UTILITÁRIO — Imagens fluidas (max-width:100%) e transição suave. */
 .img {
   max-width: 100%;
   transition: all 0.3s ease-out 0s;
 }
+/* UTILITÁRIO — Float à esquerda. */
 .f-left {
   float: left;
 }
+/* UTILITÁRIO — Float à direita. */
 .f-right {
   float: right;
 }
+/* UTILITÁRIO — Correção de overflow (clearfix). */
 .fix {
   overflow: hidden;
 }
@@ -123,6 +140,7 @@ body {
   padding-top: 128px;
 }
 
+/* LINKS/BOTÕES — Transições padrão para interações. */
 a,
 .button {
   -webkit-transition: all 0.3s ease-out 0s;
@@ -288,6 +306,7 @@ label {
 }
 /* button style */
 
+/* COMPONENTE — Botão primário (bordas arredondadas e sombra). */
 .btn {
   -moz-user-select: none;
   background: #ff007a;
@@ -338,6 +357,7 @@ label {
 }
 
 /* scrollUp */
+/* ACESSÓRIO — Botão flutuante 'voltar ao topo'. */
 #scrollUp {
   background: #ff007a;
   height: 45px;
@@ -355,7 +375,9 @@ label {
 #scrollUp:hover {
   background: #002691;
 }
+/* SEÇÃO 2 — Header e navegação (desktop, sticky e offcanvas/mobile). */
 /* 2. header */
+/* HEADER — Faixa superior com CTAs e informações de contato. */
 .header-top {
   padding-top: 40px;
   border-bottom: 1px solid #e6e6e6;
@@ -407,6 +429,7 @@ label {
   margin-bottom: 0;
   line-height: 1.5;
 }
+/* NAV DESKTOP — Itens do menu principal no desktop. */
 .main-menu ul li {
   display: inline-block;
   margin-left: 25px;
@@ -473,6 +496,7 @@ label {
   color: #fff;
   background: #ff007a;
 }
+/* HEADER STICKY — Barra fixa ao rolar com sombra e animação. */
 .sticky-menu {
   box-shadow: 0 0 60px 0 rgba(0, 0, 0, 0.07);
   position: sticky; /* ou fixed, se preferir a barra sempre fixa */
@@ -487,6 +511,7 @@ label {
 .responsive {
   display: none;
 }
+/* MENU MOBILE — Overlay/caixa do menu na versão mobile. */
 #mobile-menu {
   display: none;
 }
@@ -506,6 +531,7 @@ label {
   padding-left: 15px;
   padding-right: 15px;
 }
+/* HEADER (VARIAÇÃO) — Estilos de uma versão alternativa do header. */
 .second-header {
   border: none;
   padding-bottom: 10px;
@@ -554,6 +580,7 @@ label {
 .second-header-btn .btn::before {
   content: none;
 }
+/* MENU OFFCANVAS — Menu lateral para navegação em telas menores. */
 .offcanvas-menu {
   position: fixed;
   right: 0;
@@ -720,6 +747,7 @@ label {
   font-weight: bold;
 }
 
+/* RESPONSIVO — Ajustes para telas muito pequenas (≤576px). */
 @media (max-width: 575.98px) {
   .slider-bg,
   .slider-area.slider-bg.second-slider-bg,
@@ -735,7 +763,9 @@ label {
   }
 }
 
+/* SEÇÃO 3 — Hero/slider principal, variações (slider-bg2/3) e shapes decorativos. */
 /* 3. slider */
+/* HERO/SLIDER — Container do herói com background e overlay. */
 .slider-bg {
   min-height: 100% !important;
   background-position: center;
@@ -754,6 +784,7 @@ label {
   opacity: 0.6;
   z-index: -1;
 }
+/* HERO VARIAÇÃO 2 — Overlay de cor sólida para destaque. */
 .slider-bg2::before {
   content: "";
   position: absolute;
@@ -805,7 +836,8 @@ label {
   top: 20% !important;
   left: 70% !important;
 }
-.slider-bg2 .slider-content ul li {
+.slider-bg2 /* HERO — Lista de informações rápidas (ícone + texto). */
+.slider-content ul li {
   margin-right: 0;
 }
 .slider-bg2 .slider-content ul li::after {
@@ -816,6 +848,7 @@ label {
   display: none;
 }
 
+/* HERO VARIAÇÃO 3 — Overlay roxo e posicionamento de shapes. */
 .slider-bg3::before {
   content: "";
   position: absolute;
@@ -860,6 +893,7 @@ label {
   display: none;
 }
 
+/* FORMULÁRIO — Card de captação (altura/largura definidas e camadas). */
 .booking-form {
   float: right;
   background: #fff;
@@ -984,6 +1018,7 @@ label {
 .p-relative {
   position: relative;
 }
+/* HERO — Indicador para rolar a página (seta no rodapé do hero). */
 .down-arrow {
   position: absolute;
   bottom: 60px;
@@ -1041,6 +1076,7 @@ label {
   padding-top: 85px;
   padding-bottom: 5px;
 }
+/* HERO — Shapes decorativos posicionados com classes .ss-*. */
 .slider-shape {
   position: absolute !important;
   z-index: 1;
@@ -1077,7 +1113,9 @@ label {
   top: 150px !important;
   left: 60% !important;
 }
+/* SEÇÃO 4 — Seção 'Sobre' (about). */
 /* 4. about */
+/* ABOUT — Imagem com deslocamento para criar dinamismo. */
 .about-img {
   margin-left: -50px;
 }
@@ -1177,6 +1215,7 @@ label {
   margin-bottom: 15px;
 }
 
+/* FEATURES — Card/ícone com círculo e badge numérico. */
 .feature-box {
   float: left;
   width: 50%;
@@ -1230,10 +1269,12 @@ label {
   width: 70%;
   padding: 15px 0;
 }
+/* SEÇÃO 5 — Seção de features/recursos; cards e grid responsivo. */
 /* 5. features */
 
 /* Mobile: features-grid em 2 colunas x 2 linhas (e mais linhas se tiver mais itens) */
 @media (max-width: 768px) {
+  /* FEATURES (MOBILE) — Grid 2×N para cards no mobile. */
   .features-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1332,12 +1373,14 @@ label {
 .choose-area .section-title h2::before {
   background: #fff;
 }
+/* SEÇÃO 6 — Serviços: cards, slider de serviços e estilos de destaque. */
 /* 6. services */
 .services-area.gray-bg {
   position: relative;
   z-index: 1;
   overflow: hidden;
 }
+/* SERVIÇOS — Card de serviço com hover e pseudo-background. */
 .single-services {
   background: #fff;
   box-shadow: 0px 10px 15px 0px rgba(0, 0, 0, 0.1);
@@ -1510,12 +1553,14 @@ label {
   background-position: center;
   background-size: cover;
 }
+/* SEÇÃO 7 — Seção de vídeo: capa com overlay e botão play com pulse. */
 /* 7. video */
 .video-position {
   position: absolute;
   bottom: -170px;
   left: 50px;
 }
+/* VÍDEO — Capa com overlay e botão de play central (efeito pulse). */
 .video-img {
   position: relative;
   overflow: hidden;
@@ -1683,7 +1728,9 @@ label {
   color: #fff;
   margin-bottom: 0;
 }
+/* SEÇÃO 8 — Por que escolher (choose): texto + imagem lateral. */
 /* 8. choose */
+/* CHOOSE — Coluna com imagem de fundo cobrindo 50% da largura. */
 .chosse-img {
   background-size: cover;
   height: 100%;
@@ -1716,13 +1763,16 @@ label {
   color: #fff;
   padding-right: 150px;
 }
+/* SEÇÃO 9 — Logos de marcas/parceiros. */
 /* 9. brand */
+/* BRANDS — Logo de parceiros centralizado. */
 .single-brand {
   text-align: center;
 }
 .single-brand img {
   display: inline-block;
 }
+/* SEÇÃO 10 — Processo de trabalho (work-process) com lista e ilustrações. */
 /* 10. work-process */
 .wp-bg {
   background-position: center;
@@ -1734,6 +1784,7 @@ label {
 .w-title h2::before {
   background-color: #fff;
 }
+/* WORK PROCESS — Lista com ícones e textos (passo a passo). */
 .wp-list {
   background: #232c8e;
   box-shadow: 0px 10px 30px 0px rgba(29, 38, 129, 0.48);
@@ -1841,6 +1892,7 @@ label {
 .inner-wp-c p {
   margin-bottom: 0;
 }
+/* SEÇÃO 11 — Equipe (team): cards de membros e redes sociais. */
 /* 11. team */
 .team-area {
   background: #f6fbff;
@@ -1863,6 +1915,7 @@ label {
   -webkit-text-stroke: 2px #ecefff;
   -webkit-text-fill-color: #f6fbff;
 }
+/* TEAM — Card de membro (foto, nome, cargo, sociais). */
 .single-team {
   background: #fff;
   position: relative;
@@ -1992,7 +2045,9 @@ label {
   right: -9%;
   top: 54%;
 }
+/* SEÇÃO 12 — Contadores (counter): números destacados com círculos decorativos. */
 /* 12. counter */
+/* COUNTER — Bloco com contadores e círculos decorativos (cr1..cr6). */
 .counter-area {
   position: relative;
 }
@@ -2123,7 +2178,9 @@ label {
   margin-bottom: 0;
   color: #fff;
 }
+/* SEÇÃO 12 (contato) — Contato com gradiente e ícones/caixas. */
 /* 12. contact */
+/* CONTATO — Seção com gradiente e ícones de contato. */
 .contact-area {
   position: relative;
 }
@@ -2217,7 +2274,9 @@ label {
   left: 30%;
   border: 10px solid #fff;
 }
+/* PORTFÓLIO — Grid de projetos. */
 /*--- portfolio ---*/
+/* PORTFÓLIO — Grade de projetos (masonry/grid simples). */
 .portfolio-area {
   background: #f6fbff;
 }
@@ -2227,10 +2286,12 @@ label {
   padding-right: 7px;
   padding-left: 7px;
 }
+/* LOJA — Estilos de catálogo/produtos (cart, filtros, detalhes). */
 /* Shop */
 .shop-area select {
   padding: 10px;
 }
+/* LOJA — Imagem do produto com ações (hover). */
 .product__img {
   position: relative;
 }
@@ -2243,6 +2304,7 @@ label {
   visibility: visible;
 }
 
+/* LOJA — Botões de ação do produto (adicionar, favoritar, etc.). */
 .product-action {
   position: absolute;
   left: 0;
@@ -7128,9 +7190,7 @@ pre cite {
 }
 
 /* ======================
- ✅ MENU PREMIUM
- - Transparente no topo
- - Sólido com sombra ao rolar
+ MENU TRANSPARENTE/LARANJA
 ====================== */
 
 header {
