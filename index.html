@@ -1417,5 +1417,140 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
+<!-- MODAL SOLIDARIEDADE -->
+<div id="efModalSolidario" class="ef-modal theme-orange" aria-hidden="true" role="dialog" aria-modal="true">
+
+  <div class="ef-modal__backdrop" data-ef-close></div>
+
+  <div class="ef-modal__dialog" role="document" aria-labelledby="efModalTitle">
+    <button class="ef-modal__close" type="button" data-ef-close aria-label="Fechar">×</button>
+
+    <header class="ef-modal__header">
+      <span class="ef-badge-heart" aria-hidden="true">💖</span>
+      <h3 id="efModalTitle">Campanha de Solidariedade do Camarote Espaço Folia</h3>
+    </header>
+
+   <div class="ef-modal__body ef-modal-body--rich">
+  <p class="ef-modal__kicker">
+    <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
+    O Espaço Folia abraça uma <strong>Campanha de Solidariedade</strong> para ajudar quem mais precisa.
+  </p>
+
+  <div class="ef-info-row">
+    <div class="ef-info-ico"><i class="fas fa-balance-scale" aria-hidden="true"></i></div>
+    <div class="ef-info-copy">
+      <h4>Obrigatório</h4>
+      <p>Levar <strong>2kg</strong> de <em>alimentos não perecíveis</em> no ato da retirada.</p>
+    </div>
+  </div>
+
+  <div class="ef-info-row">
+    <div class="ef-info-ico"><i class="fas fa-seedling" aria-hidden="true"></i></div>
+    <div class="ef-info-copy">
+      <h4>Sugestões</h4>
+      <p>Arroz • Feijão • Flocão de Milho • Macarrão.</p>
+    </div>
+  </div>
+
+  <div class="ef-info-row">
+    <div class="ef-info-ico"><i class="fas fa-info-circle" aria-hidden="true"></i></div>
+    <div class="ef-info-copy">
+      <h4>Entrega</h4>
+      <p>As doações são <u>entregues no momento da retirada</u> da camisa e do ingresso.</p>
+    </div>
+  </div>
+
+  <p class="ef-modal__note">
+    <i class="fas fa-check" aria-hidden="true"></i>
+    Todos os itens arrecadados serão doados a instituições de caridade selecionadas.
+  </p>
+</div>
+
+
+    <footer class="ef-modal__footer">
+      <button type="button" class="btn ss-btn" data-ef-close>OK, entendi</button>
+
+    </footer>
+  </div>
+</div>
+
+
+<!-- PILL/RIBBON FLUTUANTE -->
+<a class="ef-pill" href="#" id="efOpenSolidario" aria-controls="efModalSolidario" aria-label="Abrir detalhes da Campanha Solidária">
+  <span class="ef-pill__pulse" aria-hidden="true"></span>
+  <span class="ef-pill__icon">💖</span>
+  <span class="ef-pill__text">
+    <strong>Campanha Solidária</strong>
+    <small>Leve 2kg de alimentos na retirada</small>
+  </span>
+  <span class="ef-pill__cta">Ver detalhes</span>
+</a>
+
+<script>
+// ===== Modal controlador (puro JS, sem Bootstrap) =====
+(function(){
+  const modal = document.getElementById('efModalSolidario');
+  if (!modal) return;
+
+  const closeEls = modal.querySelectorAll('[data-ef-close]');
+  function openModal(){
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.classList.add('ef-modal-open');
+    // foco acessível
+    setTimeout(()=>{
+      const title = document.getElementById('efModalTitle');
+      if (title) title.tabIndex = -1, title.focus();
+    }, 50);
+  }
+  function closeModal(){
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.classList.remove('ef-modal-open');
+  }
+
+  // Abre SEMPRE ao carregar a página
+  document.addEventListener('DOMContentLoaded', ()=> {
+    setTimeout(openModal, 400);
+  });
+
+// Fecha por clique nos botões/backdrop
+closeEls.forEach(el => el.addEventListener('click', function(e){
+  e.preventDefault(); // impede navegação se for <a>
+  closeModal();
+}));
+
+  // Fecha por ESC
+  document.addEventListener('keydown', (e)=> {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+  });
+
+  // Reabrir via pill/ribbon
+  document.addEventListener('click', (e)=>{
+    const btn = e.target.closest('#efOpenSolidario');
+    if (!btn) return;
+    e.preventDefault();
+    openModal();
+  });
+})();
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // evita o navegador restaurar o scroll de sessão anterior
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  // remove qualquer hash da URL para não “pular” de cara para outra seção
+  if (location.hash) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+
+  // garante topo
+  window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+});
+</script>
+
+
+
 </body>
 </html>

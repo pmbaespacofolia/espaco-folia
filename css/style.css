@@ -8487,3 +8487,1008 @@ html {
     font-size: 24px;
   }
 }
+
+/* === Modal Solidariedade - versão clara (fundo branco) === */
+.ef-modal-solidario .modal-content {
+  background: #fff;
+  color: #222;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Header e títulos */
+.ef-modal-solidario .modal-header {
+  background: #fff; /* tira o gradiente escuro */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+.ef-modal-solidario .modal-title {
+  color: #111;
+}
+.ef-close {
+  color: #333;
+  opacity: 0.7;
+  text-shadow: none;
+}
+.ef-close:hover {
+  opacity: 1;
+}
+
+/* Corpo */
+.ef-modal-solidario .modal-body {
+  color: #333;
+}
+
+/* Callout e alert em tons claros */
+.ef-callout {
+  background: #f7f9fc;
+  border: 1px dashed #e6eaf1;
+}
+.ef-callout-icon {
+  background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+  color: #111;
+}
+.ef-list-checked li::before {
+  color: #22c55e; /* check verde em fundo claro */
+}
+.ef-alert {
+  background: #fff5f6;
+  border: 1px solid #ffd5dc;
+  color: #7a0f22;
+}
+.ef-alert i {
+  color: #e11d48;
+}
+
+/* Footer */
+.ef-modal-solidario .modal-footer {
+  background: #fff;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Ribbon flutuante (reabre o modal) */
+.ef-ribbon {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9999;
+  background: #ffffff;
+  color: #111;
+  border: 1px solid #e6eaf1;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.ef-ribbon:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+}
+@media (max-width: 575.98px) {
+  .ef-ribbon {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: calc(100% - 24px);
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+/* ========= Modal (independente do Bootstrap) ========= */
+.ef-modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 9998;
+}
+.ef-modal.is-open {
+  display: block;
+}
+.ef-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 16, 20, 0.65);
+  backdrop-filter: blur(6px);
+}
+.ef-modal__dialog {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 6vh auto;
+  background: #fff;
+  color: #14161a;
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  animation: ef-pop 0.28s ease-out;
+}
+@keyframes ef-pop {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.ef-modal__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #e6eaf1;
+  background: #fff;
+  color: #111;
+  font-size: 22px;
+  line-height: 38px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+.ef-modal__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 24px;
+  border-bottom: 1px solid #f0f2f7;
+  background: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
+}
+.ef-badge-heart {
+  font-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff0f5;
+  border: 1px solid #ffe0ea;
+}
+.ef-modal__header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+.ef-modal__body {
+  padding: 20px 24px 8px;
+}
+.ef-modal__body h4 {
+  margin: 14px 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.ef-modal__body p {
+  margin: 10px 0 8px;
+  line-height: 1.55;
+}
+.ef-modal__body ul {
+  margin: 6px 0 14px 18px;
+}
+.ef-modal__body li {
+  margin: 6px 0;
+}
+.ef-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px 22px;
+  border-top: 1px solid #f0f2f7;
+}
+
+/* ========= Pill/Ribbon flutuante ========= */
+.ef-pill {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #ff7a18;
+  padding: 12px 14px;
+  border-radius: 999px;
+  background: linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(135deg, #ff7a18 0%, #af002d 50%, #319197 100%) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.8);
+  transform: translateY(8px);
+  opacity: 0;
+  animation: ef-pill-in 0.4s 0.6s ease-out forwards;
+}
+@keyframes ef-pill-in {
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.ef-pill__icon {
+  font-size: 18px;
+  line-height: 1;
+}
+.ef-pill__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.ef-pill__text strong {
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+}
+.ef-pill__text small {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+.ef-pill__cta {
+  font-size: 12px;
+  color: #fff;
+  font-weight: 700;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid #ff7a50;
+  background: #ff7a18;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+.ef-pill:hover {
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.9);
+  transform: translateY(-1px);
+}
+/* pulso sutil atrás do pill */
+.ef-pill__pulse {
+  position: absolute;
+  inset: auto;
+  right: -6px;
+  bottom: -6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff3e6c 0%, rgba(255, 62, 108, 0) 70%);
+  filter: blur(6px);
+  opacity: 0.7;
+  animation: ef-pulse 1.6s ease-in-out infinite;
+}
+@keyframes ef-pulse {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.85;
+  }
+}
+/* Mobile full-width */
+@media (max-width: 575.98px) {
+  .ef-pill {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    justify-content: space-between;
+    padding: 12px 14px;
+  }
+}
+
+/* Acessibilidade quando modal está aberto: bloquear scroll de fundo */
+body.ef-modal-open {
+  overflow: hidden;
+}
+
+/* Modal por cima de tudo */
+.ef-modal {
+  z-index: 99999;
+}
+
+/* Enquanto o modal estiver aberto, some com o header e com o pill */
+body.ef-modal-open #header-sticky,
+body.ef-modal-open .header-area {
+  visibility: hidden; /* some mas mantém layout */
+}
+
+body.ef-modal-open .ef-pill {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Remove a faixa de título do modal se usar .no-header */
+.ef-modal.no-header .ef-modal__header {
+  display: none;
+}
+.ef-modal.no-header .ef-modal__body {
+  padding-top: 24px;
+}
+
+/* ===== Modal — mobile first e acessível ===== */
+.ef-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+}
+.ef-modal.is-open {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.ef-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 7, 10, 0.6);
+  backdrop-filter: saturate(120%) blur(6px);
+}
+
+.ef-modal__dialog {
+  background: #fff; /* fundo branco como você pediu */
+  width: min(680px, 92vw);
+  max-height: calc(100dvh - 48px); /* usa dvh p/ mobile */
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  transform: translateY(12px);
+  opacity: 0.98;
+  animation: efPop 0.18s ease-out;
+}
+@keyframes efPop {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(12px);
+    opacity: 0.98;
+  }
+}
+
+/* Header e footer “grudados” dentro do diálogo; o corpo rola */
+.ef-modal__header {
+  padding: 20px 20px 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 2;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.ef-modal__body {
+  padding: 16px 20px;
+  overflow: auto;
+}
+.ef-modal__footer {
+  padding: 16px 20px 20px;
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Botão fechar amigável ao toque */
+.ef-modal__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 0;
+  background: #f3f4f6;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 40px;
+}
+
+/* Tipografia responsiva */
+#efModalTitle {
+  margin: 0;
+  line-height: 1.25;
+  font-size: clamp(18px, 2.6vw, 22px);
+}
+.ef-modal__body p {
+  margin: 0 0 10px;
+  font-size: clamp(14px, 2.6vw, 16px);
+}
+.ef-modal__body ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+/* Trava o scroll de fundo quando o modal abre */
+.ef-modal-open {
+  overflow: hidden;
+}
+
+/* Mobile extra-pequeno */
+@media (max-width: 576px) {
+  .ef-modal.is-open {
+    padding: 12px;
+  }
+  .ef-modal__dialog {
+    width: 100vw;
+    max-height: calc(100dvh - 24px);
+    border-radius: 12px;
+  }
+  .ef-modal__close {
+    top: 6px;
+    right: 6px;
+  }
+}
+
+/* ===== Pill (ribbon) melhor no mobile e some quando modal abre ===== */
+#efOpenSolidario {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #0f172a;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 10px 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  z-index: 1000;
+}
+#efOpenSolidario .ef-pill__pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #ef4444;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  animation: efPulse 2s infinite;
+}
+@keyframes efPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+.ef-modal-open #efOpenSolidario {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 576px) {
+  #efOpenSolidario {
+    right: 12px;
+    bottom: 12px;
+    padding: 10px 12px;
+  }
+  #efOpenSolidario .ef-pill__text small {
+    display: none;
+  } /* enxuga o texto no celular */
+}
+
+/* === Guard-rails globais (mobile) === */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Evita que linhas/gutters do Bootstrap estourem a largura */
+.container,
+.container-fluid {
+  overflow-x: clip;
+}
+
+/* Slider/hero: shapes e parallax podem sair da tela */
+.slider-area,
+#parallax {
+  overflow: hidden;
+}
+.slider-shape {
+  pointer-events: none;
+}
+@media (max-width: 991px) {
+  .slider-shape {
+    display: none;
+  } /* some com shapes no mobile */
+}
+
+/* Paroller horizontal costuma causar “vazio” à direita */
+@media (max-width: 991px) {
+  [data-paroller-direction="horizontal"] {
+    transform: none !important;
+  }
+  .paroller {
+    will-change: auto !important;
+  }
+}
+
+/* Thumbs do slider: limita largura e permite rolagem interna */
+.ef-thumbs {
+  display: flex;
+  gap: 8px;
+  padding: 0 12px;
+  max-width: 100vw;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.ef-thumbs button {
+  flex: 0 0 auto;
+}
+
+/* Imagens responsivas sempre dentro do viewport */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Menu mobile garante que não excede a largura */
+#mobile-menu {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+.nav-open #mobile-menu {
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+
+/* === Tema Laranja para o Modal Solidário === */
+:root {
+  --ef-accent: #ff7a00; /* laranja vibrante */
+  --ef-accent-2: #ffb300; /* laranja dourado */
+  --ef-accent-rgb: 255, 122, 0;
+  --ef-text-strong: #101012;
+}
+
+.ef-modal.theme-orange .ef-modal__dialog {
+  background: #fff;
+  color: #333;
+  border-radius: 18px;
+  border-top: 6px solid var(--ef-accent);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+  max-width: 720px;
+  margin: 24px;
+  padding: 24px 22px 20px;
+}
+
+.ef-modal.theme-orange .ef-modal__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.ef-modal.theme-orange .ef-badge-heart {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ef-accent), var(--ef-accent-2));
+  color: #fff;
+  font-size: 22px;
+  flex: 0 0 44px;
+  box-shadow: 0 6px 18px rgba(var(--ef-accent-rgb), 0.35);
+}
+
+.ef-modal.theme-orange h3 {
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: var(--ef-text-strong);
+  font-size: clamp(1.15rem, 1vw + 1rem, 1.5rem);
+}
+
+.ef-modal.theme-orange .ef-modal__body {
+  line-height: 1.6;
+  font-size: 0.98rem;
+}
+
+.ef-modal.theme-orange .ef-callout {
+  margin: 14px 0 12px;
+  padding: 12px 14px;
+  background: rgba(var(--ef-accent-rgb), 0.08);
+  border-left: 4px solid var(--ef-accent);
+  border-radius: 12px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.ef-modal.theme-orange .ef-list-check {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 12px;
+}
+.ef-modal.theme-orange .ef-list-check li {
+  position: relative;
+  padding-left: 28px;
+  margin: 8px 0;
+}
+.ef-modal.theme-orange .ef-list-check li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(
+      circle at 30% 30%,
+      #fff 0 35%,
+      transparent 36% 100%
+    ),
+    linear-gradient(135deg, var(--ef-accent), var(--ef-accent-2));
+  box-shadow: 0 2px 8px rgba(var(--ef-accent-rgb), 0.32);
+}
+.ef-modal.theme-orange .ef-list-check li::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  width: 8px;
+  height: 4px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-right: none;
+  transform: rotate(-45deg);
+}
+
+.ef-modal.theme-orange .ef-modal__footer {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ef-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 12px 18px;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: transform 0.08s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.ef-btn--primary {
+  background: linear-gradient(90deg, var(--ef-accent), var(--ef-accent-2));
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(var(--ef-accent-rgb), 0.35);
+}
+.ef-btn--primary:hover {
+  transform: translateY(-1px);
+}
+.ef-btn--primary:active {
+  transform: translateY(0);
+}
+
+/* Botão X */
+.ef-modal.theme-orange .ef-modal__close {
+  background: transparent;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  opacity: 0.6;
+  cursor: pointer;
+}
+.ef-modal.theme-orange .ef-modal__close:hover {
+  opacity: 1;
+}
+
+/* Backdrop mais elegante */
+.ef-modal .ef-modal__backdrop {
+  background: rgba(7, 10, 14, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+/* Responsivo do modal */
+@media (max-width: 575px) {
+  .ef-modal.theme-orange .ef-modal__dialog {
+    margin: 10px;
+    padding: 18px 14px 16px;
+    border-radius: 14px;
+  }
+  .ef-modal.theme-orange .ef-badge-heart {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+  .ef-modal.theme-orange .ef-modal__body {
+    font-size: 0.98rem;
+  }
+  .ef-modal.theme-orange .ef-callout {
+    padding: 10px 12px;
+  }
+  .ef-btn {
+    width: 100%;
+    padding: 12px;
+  }
+}
+
+/* ===== Destaques com ícones no modal solidário ===== */
+.ef-modal.theme-orange .ef-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ef-accent), var(--ef-accent-2));
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  box-shadow: 0 8px 20px rgba(var(--ef-accent-rgb), 0.25);
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+}
+.ef-modal.theme-orange .ef-stamp i {
+  font-size: 1rem;
+}
+
+.ef-modal.theme-orange .ef-leadin {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.ef-modal.theme-orange .ef-leadin > i {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--ef-accent), var(--ef-accent-2));
+  box-shadow: 0 6px 16px rgba(var(--ef-accent-rgb), 0.35);
+  font-size: 18px;
+}
+
+.ef-modal.theme-orange .ef-feature-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 900px) {
+  .ef-modal.theme-orange .ef-feature-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 575px) {
+  .ef-modal.theme-orange .ef-feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ef-modal.theme-orange .ef-feature {
+  background: rgba(var(--ef-accent-rgb), 0.07);
+  border: 1px dashed rgba(var(--ef-accent-rgb), 0.35);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  gap: 10px;
+}
+.ef-modal.theme-orange .ef-feature__ico {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--ef-accent), var(--ef-accent-2));
+  box-shadow: 0 5px 12px rgba(var(--ef-accent-rgb), 0.28);
+}
+.ef-modal.theme-orange .ef-feature__ico i {
+  font-size: 16px;
+}
+.ef-modal.theme-orange .ef-feature h5 {
+  margin: 0 0 4px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--ef-text-strong);
+}
+.ef-modal.theme-orange .ef-feature p {
+  margin: 0;
+}
+
+.ef-modal.theme-orange .ef-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.ef-modal.theme-orange .ef-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  background: #fff;
+  color: var(--ef-accent);
+  border: 1px solid rgba(var(--ef-accent-rgb), 0.35);
+}
+
+.ef-modal.theme-orange .ef-divider {
+  height: 1px;
+  margin: 14px 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.06),
+    rgba(var(--ef-accent-rgb), 0.25),
+    rgba(0, 0, 0, 0.06)
+  );
+}
+
+.ef-modal.theme-orange .ef-list-ico {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 6px;
+}
+.ef-modal.theme-orange .ef-list-ico li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 8px 0;
+}
+.ef-modal.theme-orange .ef-list-ico i {
+  color: var(--ef-accent);
+  margin-top: 2px;
+  font-size: 14px;
+}
+
+.ef-modal.theme-orange .ef-footnote {
+  margin-top: 8px;
+  color: #4b4b4b;
+  font-size: 0.95rem;
+}
+
+/* Ajustes finos no mobile */
+@media (max-width: 575px) {
+  .ef-modal.theme-orange .ef-stamp {
+    width: 100%;
+    justify-content: center;
+  }
+  .ef-modal.theme-orange .ef-leadin > i {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* ===== Modal – tipografia e linhas elegantes ===== */
+:root {
+  --ef-accent: #ff7a00; /* laranja destaque */
+  --ef-accent-ink: #a24a00; /* laranja escuro */
+  --ef-soft-bg: rgba(255, 122, 0, 0.08);
+}
+
+.ef-modal-body--rich {
+  color: #1e3142;
+  line-height: 1.6;
+}
+.ef-modal-body--rich h4 {
+  font-size: 1.05rem;
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+  color: #11202d;
+}
+
+.ef-modal__kicker {
+  margin: 0 0 0.75rem;
+  font-style: italic;
+  color: #183247;
+}
+.ef-modal__kicker i {
+  color: var(--ef-accent);
+  margin-right: 0.4rem;
+}
+
+/* linha “card-row” suave, sem chips */
+.ef-info-row {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.85rem 0.95rem;
+  background: var(--ef-soft-bg);
+  border-left: 4px solid var(--ef-accent);
+  border-radius: 0.75rem;
+  margin: 0.55rem 0;
+}
+.ef-info-ico {
+  flex: 0 0 36px;
+  height: 36px;
+  width: 36px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 122, 0, 0.12);
+  color: var(--ef-accent);
+  border-radius: 10px;
+  font-size: 16px;
+}
+.ef-info-copy p {
+  margin: 0;
+}
+.ef-info-copy em {
+  color: #345b77;
+}
+.ef-info-copy u {
+  text-underline-offset: 3px;
+}
+
+.ef-modal__note {
+  margin: 0.9rem 0 0;
+  font-size: 0.95rem;
+  color: #2a3f53;
+}
+.ef-modal__note i {
+  color: var(--ef-accent);
+  margin-right: 0.4rem;
+}
+
+/* acessibilidade: links dentro do modal */
+.ef-modal__body a {
+  color: var(--ef-accent-ink);
+  text-decoration-color: rgba(255, 122, 0, 0.45);
+}
+.ef-modal__body strong {
+  color: var(--ef-accent-ink);
+}
+
+/* ===== Fix modal cortando no mobile ===== */
+#efModalSolidario .ef-modal__dialog {
+  /* largura fluida e centralizada */
+  box-sizing: border-box;
+  max-width: 560px;
+  width: calc(100vw - 32px); /* 16px de respiro em cada lado */
+  margin: 16px auto; /* centraliza sem left/transform */
+  left: unset !important;
+  right: unset !important;
+  transform: none !important;
+}
+
+/* mais respiro interno nas bordas no mobile */
+#efModalSolidario .ef-modal__header,
+#efModalSolidario .ef-modal__body,
+#efModalSolidario .ef-modal__footer {
+  padding-inline: clamp(16px, 4vw, 28px);
+}
+
+/* garante que nada “empurre” a página pra direita */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* respeita as safe-areas (iPhone com notch) */
+@supports (padding: max(0px)) {
+  #efModalSolidario .ef-modal__dialog {
+    margin-top: max(16px, env(safe-area-inset-top));
+    margin-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+/* opcional: em telas bem estreitas, dar um respiro extra */
+@media (max-width: 380px) {
+  #efModalSolidario .ef-modal__dialog {
+    width: calc(100vw - 24px);
+    margin: 12px auto;
+  }
+}
