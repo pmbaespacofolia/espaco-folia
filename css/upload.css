@@ -1,0 +1,100 @@
+/* Extensões visuais para a página de upload (reutiliza tokens .ef-* do album.css) */
+
+.ef-up-day {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.ef-up-day .ef-input {
+  max-width: 180px;
+}
+
+.ef-dropzone {
+  border: 1px dashed var(--stroke2);
+  border-radius: 14px;
+  padding: 28px 16px;
+  text-align: center;
+  background: #101010;
+  outline: none;
+}
+.ef-dropzone:focus {
+  border-color: var(--primary);
+}
+.ef-drop-ico {
+  font-size: 34px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.ef-drop-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.ef-drop-sub {
+  color: var(--muted);
+  margin: 6px 0;
+}
+
+.ef-up-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.ef-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  user-select: none;
+}
+
+.ef-queue {
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+}
+.ef-qitem {
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  background: #0f0f0f;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+}
+.ef-qname {
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ef-qsize {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.ef-qstatus {
+  font-size: 0.85rem;
+  text-align: right;
+}
+.ef-qbar {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 999px;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+.ef-qbar > i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  transition: width 0.2s linear;
+}
+.ef-qok {
+  color: #47d97a;
+}
+.ef-qerr {
+  color: #f66;
+}

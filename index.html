@@ -176,6 +176,8 @@
       </section>
       <!-- slider-area-end -->
       <!-- sobre o evento -->
+
+      
        
 <section id="sobre" class="about-area about-p pt-120 pb-120 p-relative ef-scope">
 
@@ -1121,7 +1123,6 @@
     <script src="js/jquery.waypoints.min.js"></script>
     <script src="js/jquery.countdown.min.js"></script>
     <script src="js/jquery.counterup.min.js"></script>
-    <script src="js/jquery.scrollUp.min.js"></script>
     <script src="js/jquery.magnific-popup.min.js"></script>
     <script src="js/element-in-view.js"></script>
     <script src="js/isotope.pkgd.min.js"></script>
@@ -1549,6 +1550,52 @@ document.addEventListener('DOMContentLoaded', function () {
   window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
 });
 </script>
+
+
+<!-- ===== CHAT FLUTUANTE (EF) ===== -->
+<div id="ef-chat" class="ef-chat" aria-live="polite">
+  <button class="ef-chat__fab" aria-expanded="false" aria-controls="ef-chat-panel" title="Abrir chat">
+    <i class="far fa-comments"></i>
+  </button>
+
+  <section id="ef-chat-panel" class="ef-chat__panel" role="dialog" aria-label="Atendimento">
+    <header class="ef-chat__header">
+      <div class="ef-chat__brand">
+        <span class="ef-chat__logo">💬</span>
+        <div>
+          <strong>Assistente Espaço Folia</strong>
+          <small id="ef-chat-status" class="ok">online</small>
+        </div>
+      </div>
+      <button class="ef-chat__close" title="Fechar"><i class="far fa-times"></i></button>
+    </header>
+
+    <div class="ef-chat__messages" id="ef-chat-messages" role="log" aria-live="polite">
+      <div class="msg bot">
+        <div class="bubble">
+          <p>Olá! Posso ajudar com inscrições, sorteio, retirada de camisas, regras de acesso e Baile Infantil. Faça sua pergunta 😊</p>
+          <ul class="chips">
+            <li data-efq="Como funcionam as inscrições?"><i class="far fa-edit"></i> Inscrições</li>
+            <li data-efq="Onde retiro a camisa?"><i class="far fa-id-card"></i> Retirada</li>
+            <li data-efq="Quais os prazos do sorteio?"><i class="far fa-calendar-check"></i> Sorteio</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <footer class="ef-chat__footer">
+      <form id="ef-chat-form" autocomplete="off">
+        <input id="ef-chat-input" type="text" placeholder="Digite sua dúvida..." aria-label="Mensagem" required />
+        <button class="send" aria-label="Enviar"><i class="far fa-paper-plane"></i></button>
+      </form>
+
+      <button id="ef-chat-human" class="human">
+        <i class="far fa-headset"></i> Falar com humano
+      </button>
+    </footer>
+  </section>
+</div>
+<!-- ===== /CHAT FLUTUANTE (EF) ===== -->
 
 
 

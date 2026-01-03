@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Upload • Espaço Folia / Passfúlia</title>
+    <link rel="stylesheet" href="css/album.css" />
+    <style>
+      /* mínimos estilos para página de upload */
+      .ef-up-day {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .ef-dropzone {
+        border: 1px dashed var(--stroke2);
+        border-radius: 12px;
+        padding: 22px;
+        text-align: center;
+        background: #0f0f0f;
+      }
+      .ef-drop-ico {
+        font-size: 28px;
+        opacity: 0.8;
+      }
+      .ef-drop-title {
+        font-weight: 600;
+        margin-top: 4px;
+      }
+      .ef-drop-sub {
+        color: #9aa0a6;
+        margin: 6px 0;
+      }
+      .ef-up-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .ef-check {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        color: #c9c9c9;
+        font-size: 0.95rem;
+      }
+      .ef-queue {
+        margin-top: 12px;
+        display: grid;
+        gap: 8px;
+      }
+      .ef-qitem {
+        border: 1px solid var(--stroke2);
+        border-radius: 10px;
+        padding: 10px;
+        background: #101010;
+      }
+      .ef-qname {
+        font-weight: 600;
+      }
+      .ef-qsize {
+        color: #9aa0a6;
+        font-size: 0.9rem;
+      }
+      .ef-qstatus {
+        margin-top: 6px;
+      }
+      .ef-qbar {
+        height: 6px;
+        background: #171717;
+        border: 1px solid #222;
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 6px;
+      }
+      .ef-qbar > i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: var(--primary);
+      }
+      .ef-qerr {
+        color: #ff6b6b;
+      }
+      .ef-qok {
+        color: #46d36b;
+      }
+      .ef-msg {
+        margin: 10px 0;
+        padding: 10px;
+        border: 1px solid var(--stroke2);
+        border-radius: 10px;
+        background: #101010;
+        color: #ffb86b;
+      }
+
+      /* painel de compactação */
+      .ef-compact-panel {
+        display: grid;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .ef-inline {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .ef-num {
+        width: 110px;
+      }
+      .ef-small {
+        color: #9aa0a6;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body style="background: #0b0b0b">
+    <div class="ef-scope">
+      <header class="ef-top">
+        <div class="ef-topin">
+          <a class="ef-brand" href="index.html">Espaço Folia</a>
+          <nav
+            class="ef-nav"
+            role="navigation"
+            aria-label="Navegação principal"
+          >
+            <a class="ef-navlink" href="album.html">Álbum</a>
+            <a class="ef-navlink active" href="upload.html">Upload</a>
+            <a class="ef-navlink1" href="index.html">Página Incial</a>
+          </nav>
+          <div id="efUserBox" class="ef-userbox"></div>
+        </div>
+      </header>
+
+      <main class="ef-wrap">
+        <div id="efMsg" class="ef-msg" style="display: none"></div>
+
+        <!-- LOGIN -->
+        <section id="efAuth">
+          <div class="ef-card" style="max-width: 640px; margin: 0 auto">
+            <h2 style="margin: 0 0 10px; font-size: 18px">
+              Entre para enviar fotos
+            </h2>
+            <div style="display: grid; gap: 10px">
+              <div>
+                <label class="ef-label">E-mail</label>
+                <input
+                  id="efEmail"
+                  class="ef-input"
+                  type="email"
+                  placeholder="voce@email.com"
+                />
+              </div>
+              <div>
+                <label class="ef-label">Senha</label>
+                <input
+                  id="efPass"
+                  class="ef-input"
+                  type="password"
+                  placeholder="••••••••"
+                />
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                <button
+                  id="efLogin"
+                  class="ef-btn primary"
+                  style="flex: 1 0 140px"
+                >
+                  Entrar
+                </button>
+                <button id="efSignup" class="ef-btn" style="flex: 1 0 140px">
+                  Criar conta
+                </button>
+              </div>
+              <div
+                id="efAuthMsg"
+                class="ef-muted"
+                style="min-height: 20px"
+              ></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEM PERMISSÃO -->
+        <section
+          id="efNoAccess"
+          class="ef-card ef-hide"
+          style="max-width: 740px; margin: 0 auto"
+        >
+          <h3 style="margin: 0 0 8px">Sem permissão</h3>
+          <p class="ef-muted" style="margin: 0">
+            Sua conta não tem acesso ao envio de imagens. Peça para um admin
+            atribuir uma role:
+            <code>admin</code>, <code>staff</code> ou <code>photographer</code>.
+          </p>
+        </section>
+
+        <!-- APP UPLOAD -->
+        <section id="efUpload" class="ef-hide">
+          <!-- SELEÇÃO DE ALVO -->
+          <div class="ef-card">
+            <div class="ef-row">
+              <div>
+                <label class="ef-label">Evento</label>
+                <select id="efEvent" class="ef-select"></select>
+              </div>
+              <div>
+                <label class="ef-label">Camarotes</label>
+                <div id="efCams" class="ef-cams"></div>
+              </div>
+            </div>
+
+            <div class="ef-daysbar" style="margin-top: 10px">
+              <div>
+                <div class="ef-label" style="margin-bottom: 4px">
+                  Dia do Álbum
+                </div>
+                <div class="ef-up-day">
+                  <input id="efDay" class="ef-input" type="date" />
+                  <button
+                    id="efPickExisting"
+                    class="ef-btn"
+                    type="button"
+                    title="Ver dias existentes"
+                  >
+                    Existentes
+                  </button>
+                </div>
+              </div>
+              <div style="min-width: 280px">
+                <div class="ef-label" style="margin-bottom: 4px">Destino</div>
+                <div id="efTarget" class="ef-pill" title="Caminho no bucket">
+                  —
+                </div>
+                <div class="ef-small">/evento/camarote/dia/arquivo</div>
+              </div>
+            </div>
+
+            <div
+              id="efExistingDaysWrap"
+              class="ef-hide"
+              style="margin-top: 10px"
+            >
+              <div class="ef-label" style="margin-bottom: 4px">
+                Dias existentes
+              </div>
+              <div id="efDays" class="ef-chips"></div>
+            </div>
+
+            <div class="ef-note">
+              Bucket <b>ef-photos</b> &rarr; caminho:
+              <code
+                >/[evento]/[camarote]/[YYYY-MM-DD]/arquivo.(avif|webp|jpg)</code
+              >
+            </div>
+          </div>
+
+          <!-- PAINEL DE COMPACTAÇÃO -->
+          <div class="ef-card">
+            <div class="ef-compact-panel">
+              <div class="ef-inline">
+                <label class="ef-check">
+                  <input type="checkbox" id="efCompress" checked />
+                  <span>Compactar antes do upload (recomendado)</span>
+                </label>
+                <span class="ef-small"
+                  >Formato alvo: <b id="efFmt">auto</b></span
+                >
+              </div>
+              <div class="ef-inline">
+                <label class="ef-label">Lado maior máx. (px)</label>
+                <input
+                  id="efMaxSide"
+                  class="ef-input ef-num"
+                  type="number"
+                  min="640"
+                  max="4096"
+                  step="1"
+                  value="1600"
+                />
+                <label class="ef-label">Qualidade</label>
+                <input
+                  id="efQuality"
+                  class="ef-input ef-num"
+                  type="number"
+                  min="0.5"
+                  max="1"
+                  step="0.01"
+                  value="0.82"
+                />
+              </div>
+              <div class="ef-small">
+                Dica: 1600 px e qualidade 0.82 (WebP/JPEG) / 0.65 (AVIF) já
+                ficam ótimos para galeria e economizam muito.
+              </div>
+            </div>
+          </div>
+
+          <!-- ÁREA DE UPLOAD -->
+          <div class="ef-card">
+            <div class="ef-dropzone" id="efDrop" tabindex="0">
+              <div class="ef-drop-ico">⬆</div>
+              <div class="ef-drop-title">Arraste e solte fotos aqui</div>
+              <div class="ef-drop-sub">ou</div>
+              <button id="efPick" class="ef-btn" type="button">
+                Selecionar arquivos
+              </button>
+              <input
+                id="efFileInput"
+                type="file"
+                accept="image/*"
+                multiple
+                style="display: none"
+              />
+              <div class="ef-note" style="margin-top: 8px">
+                Envie várias fotos de uma vez. Nomes conflitantes serão
+                renomeados.
+              </div>
+            </div>
+            <div class="ef-up-actions">
+              <label class="ef-check"
+                ><input type="checkbox" id="efRename" checked />
+                <span>Renomear evitando conflito</span></label
+              >
+              <button
+                id="efStart"
+                class="ef-btn primary"
+                type="button"
+                disabled
+              >
+                Iniciar upload
+              </button>
+              <button id="efClear" class="ef-btn" type="button" disabled>
+                Limpar fila
+              </button>
+            </div>
+
+            <div id="efQueue" class="ef-queue"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module">
+      import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+      const SUPABASE_URL = "https://hyjqapbuaaiuwbfqfixt.supabase.co";
+      const SUPABASE_ANON_KEY =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5anFhcGJ1YWFpdXdiZnFmaXh0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjcyOTk0MjEsImV4cCI6MjA4Mjg3NTQyMX0.dFBXTZbgqn3nVqzWmWzbRE7N2I0Z08bBWmC7qxyXhfM";
+      const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      const BUCKET = "ef-photos";
+
+      /* DOM */
+      const $ = (q) => document.querySelector(q);
+      const efMsg = $("#efMsg");
+      const efAuth = $("#efAuth");
+      const efUpload = $("#efUpload");
+      const efNoAccess = $("#efNoAccess");
+      const efUserBox = $("#efUserBox");
+
+      const efEmail = $("#efEmail");
+      const efPass = $("#efPass");
+      const efLogin = $("#efLogin");
+      const efSignup = $("#efSignup");
+      const efAuthMsg = $("#efAuthMsg");
+
+      const efEvent = $("#efEvent");
+      const efCams = $("#efCams");
+      const efDay = $("#efDay");
+      const efPickExisting = $("#efPickExisting");
+      const efDays = $("#efDays");
+      const efExistingDaysWrap = $("#efExistingDaysWrap");
+      const efTarget = $("#efTarget");
+
+      const efDrop = $("#efDrop");
+      const efPick = $("#efPick");
+      const efFileInput = $("#efFileInput");
+      const efStart = $("#efStart");
+      const efClear = $("#efClear");
+      const efRename = $("#efRename");
+      const efQueue = $("#efQueue");
+
+      const efCompress = $("#efCompress");
+      const efMaxSide = $("#efMaxSide");
+      const efQuality = $("#efQuality");
+      const efFmt = $("#efFmt");
+
+      /* STATE */
+      let eventsMap = new Map();
+      let selected = { event: null, camarote: null, day: null, days: [] };
+      let queue = [];
+
+      /* HELPERS */
+      const slugify = (t) =>
+        (t || "")
+          .toString()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+
+      function humanSize(bytes) {
+        const u = ["B", "KB", "MB", "GB"];
+        let i = 0,
+          v = bytes;
+        while (v >= 1024 && i < u.length - 1) {
+          v /= 1024;
+          i++;
+        }
+        return `${v.toFixed(v < 10 && i ? 1 : 0)} ${u[i]}`;
+      }
+      function setTarget() {
+        const evPath =
+          selected.event?.folder ||
+          selected.event?.slug ||
+          slugify(selected.event?.name);
+        const camPath =
+          selected.camarote?.folder ||
+          selected.camarote?.slug ||
+          slugify(selected.camarote?.name);
+        const day = selected.day || "";
+        const path =
+          evPath && camPath && day ? `/${evPath}/${camPath}/${day}/` : "—";
+        efTarget.textContent = path;
+      }
+      function requireSelection() {
+        return !!(selected.event && selected.camarote && selected.day);
+      }
+      function showError(msg) {
+        efMsg.textContent = msg;
+        efMsg.style.display = "block";
+        console.warn(msg);
+      }
+      function clearError() {
+        efMsg.style.display = "none";
+        efMsg.textContent = "";
+      }
+
+      /* ==== DETECÇÃO DE FORMATO ALVO (AVIF > WebP > JPEG) ==== */
+      async function canvasSupports(type, quality = 0.6) {
+        const c = document.createElement("canvas");
+        c.width = c.height = 1;
+        return new Promise((resolve) => {
+          c.toBlob((b) => resolve(!!b), type, quality);
+        });
+      }
+      const TARGET = await (async () => {
+        if (await canvasSupports("image/avif", 0.6))
+          return { type: "image/avif", ext: ".avif", qDefault: 0.65 };
+        if (await canvasSupports("image/webp", 0.8))
+          return { type: "image/webp", ext: ".webp", qDefault: 0.82 };
+        return { type: "image/jpeg", ext: ".jpg", qDefault: 0.82 };
+      })();
+      efFmt.textContent = TARGET.type.replace("image/", "").toUpperCase();
+      if (!efQuality.value) efQuality.value = TARGET.qDefault;
+
+      /* ==== COMPACTAÇÃO DE IMAGEM ==== */
+      async function decodeToBitmap(file) {
+        try {
+          // mantém orientação da câmera
+          return await createImageBitmap(file, {
+            imageOrientation: "from-image",
+          });
+        } catch {
+          // fallback
+          return await createImageBitmap(file);
+        }
+      }
+
+      function getScaledSize(w, h, maxSide) {
+        const m = Math.max(w, h);
+        if (m <= maxSide) return { w, h };
+        const s = maxSide / m;
+        return { w: Math.round(w * s), h: Math.round(h * s) };
+      }
+
+      async function compressImage(file, opts) {
+        const { maxSide, type, quality } = opts;
+        let bmp;
+        try {
+          bmp = await decodeToBitmap(file);
+        } catch (e) {
+          console.warn("decode error, fallback original:", e);
+          return { blob: file, nameExt: null, usedOriginal: true };
+        }
+
+        const { width: W, height: H } = bmp;
+        const { w, h } = getScaledSize(W, H, maxSide);
+
+        // canvas (offscreen se disponível)
+        let canvas, ctx;
+        if (typeof OffscreenCanvas !== "undefined") {
+          canvas = new OffscreenCanvas(w, h);
+          ctx = canvas.getContext("2d", { alpha: false, desynchronized: true });
+        } else {
+          canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          ctx = canvas.getContext("2d", { alpha: false });
+        }
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+
+        // define size para OffscreenCanvas
+        if (canvas instanceof OffscreenCanvas) {
+          canvas.width = w;
+          canvas.height = h;
+        } else {
+          canvas.width = w;
+          canvas.height = h;
+        }
+
+        ctx.drawImage(bmp, 0, 0, w, h);
+
+        const blob = await new Promise((resolve) => {
+          // Safari ignora qualidade para AVIF; tudo bem — ainda fica pequeno
+          (canvas.convertToBlob
+            ? canvas.convertToBlob({ type, quality })
+            : canvas.toBlob((b) => resolve(b), type, quality)
+          )?.then?.(resolve) ?? canvas.toBlob(resolve, type, quality);
+        });
+
+        // fallback: se falhou gerar blob
+        if (!blob) {
+          console.warn("toBlob failed, fallback original");
+          return { blob: file, nameExt: null, usedOriginal: true };
+        }
+
+        // se compactado ficou maior que o original (ou apenas um pouco menor), use original
+        if (blob.size > file.size * 0.95) {
+          return { blob: file, nameExt: null, usedOriginal: true };
+        }
+
+        return { blob, nameExt: TARGET.ext, usedOriginal: false };
+      }
+
+      /* AUTH + GATE */
+      async function getSessionGate() {
+        clearError();
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        if (!session) {
+          showLogin();
+          return;
+        }
+        showApp(session);
+
+        const allowed = await hasUploadRole(session.user.id);
+        if (!allowed) {
+          efNoAccess.classList.remove("ef-hide");
+          efUpload.classList.add("ef-hide");
+          return;
+        }
+        await initFilters();
+      }
+      function showApp(session) {
+        efAuth.classList.add("ef-hide");
+        efNoAccess.classList.add("ef-hide");
+        efUpload.classList.remove("ef-hide");
+        efUserBox.innerHTML = `<div class="ef-who">${session.user.email}</div><button id="efOut" class="ef-out">Sair</button>`;
+        $("#efOut").onclick = async () => {
+          await supabase.auth.signOut();
+          location.reload();
+        };
+      }
+      function showLogin() {
+        efAuth.classList.remove("ef-hide");
+        efUpload.classList.add("ef-hide");
+        efNoAccess.classList.add("ef-hide");
+        efUserBox.innerHTML = "";
+      }
+      efLogin.onclick = async () => {
+        clearError();
+        efAuthMsg.textContent = "";
+        const email = efEmail.value.trim(),
+          password = efPass.value.trim();
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email,
+          password,
+        });
+        if (error) {
+          efAuthMsg.textContent = error.message;
+          return;
+        }
+        showApp(data.session);
+        const ok = await hasUploadRole(data.session.user.id);
+        if (!ok) {
+          efNoAccess.classList.remove("ef-hide");
+          efUpload.classList.add("ef-hide");
+          return;
+        }
+        await initFilters();
+      };
+      efSignup.onclick = async () => {
+        clearError();
+        efAuthMsg.textContent = "";
+        const email = efEmail.value.trim(),
+          password = efPass.value.trim();
+        const { error } = await supabase.auth.signUp({ email, password });
+        efAuthMsg.textContent = error
+          ? error.message
+          : "Verifique seu e-mail para confirmar a conta.";
+      };
+
+      async function hasUploadRole(userId) {
+        try {
+          const { data, error } = await supabase
+            .from("ef_user_roles")
+            .select("role")
+            .eq("user_id", userId);
+          if (error) {
+            showError(`Erro ao ler roles: ${error.message}`);
+            return false;
+          }
+          const roles = (data || []).map((r) => r.role);
+          return roles.some((r) =>
+            ["admin", "staff", "photographer"].includes(r)
+          );
+        } catch (e) {
+          showError(`Falha nas roles: ${e?.message || e}`);
+          return false;
+        }
+      }
+
+      /* LOADERS */
+      async function loadEvents() {
+        const { data, error } = await supabase
+          .from("ef_events")
+          .select("*")
+          .order("created_at", { ascending: false });
+        if (error) {
+          showError(`Erro ao listar eventos: ${error.message}`);
+          return [];
+        }
+        return data || [];
+      }
+      async function loadCamarotes(event_id) {
+        const { data, error } = await supabase
+          .from("ef_camarotes")
+          .select("*")
+          .eq("event_id", event_id)
+          .order("name");
+        if (error) {
+          showError(`Erro ao listar camarotes: ${error.message}`);
+          return [];
+        }
+        return data || [];
+      }
+      async function loadDays(event_id, camarote_id) {
+        const { data, error } = await supabase
+          .from("ef_albums")
+          .select("day, day_label")
+          .eq("event_id", event_id)
+          .eq("camarote_id", camarote_id)
+          .order("day", { ascending: true }); // server-side
+
+        if (error) {
+          console.warn(error);
+          return [];
+        }
+        // fallback de segurança no client (caso o tipo da coluna não seja DATE)
+        return (data || [])
+          .slice()
+          .sort((a, b) => Date.parse(a.day) - Date.parse(b.day));
+      }
+
+      /* RENDER */
+      function renderEvents(list) {
+        eventsMap.clear();
+        efEvent.innerHTML = "";
+        if (!list.length) {
+          const opt = document.createElement("option");
+          opt.value = "";
+          opt.textContent = "— crie um evento em ef_events —";
+          efEvent.appendChild(opt);
+          selected.event = null;
+          setTarget();
+          return;
+        }
+        list.forEach((e) => {
+          eventsMap.set(e.id, e);
+          const opt = document.createElement("option");
+          opt.value = e.id;
+          opt.textContent = e.name || "(sem nome)";
+          efEvent.appendChild(opt);
+        });
+        selected.event = list[0];
+        efEvent.value = list[0].id;
+        setTarget();
+      }
+      function renderCamarotes(list) {
+        efCams.innerHTML = "";
+        if (!list.length) {
+          efCams.innerHTML = `<div class="ef-muted">Sem camarotes neste evento.</div>`;
+          selected.camarote = null;
+          setTarget();
+          return;
+        }
+        for (const c of list) {
+          const card = document.createElement("div");
+          card.className = "ef-cam";
+          card.dataset.id = c.id;
+
+          const img = document.createElement("img");
+          img.className = "ef-cover";
+          img.src =
+            c.cover_url ||
+            "https://picsum.photos/600/300?grayscale&random=" +
+              encodeURIComponent(c.id);
+
+          const info = document.createElement("div");
+          info.className = "ef-info";
+          info.innerHTML = `<strong>${
+            c.name || "Camarote"
+          }</strong><span class="ef-muted">${c.slug || ""}</span>`;
+
+          card.append(img, info);
+          card.addEventListener("click", async () => {
+            document
+              .querySelectorAll(".ef-cam")
+              .forEach((el) => el.classList.remove("active"));
+            card.classList.add("active");
+
+            selected.camarote = c;
+            selected.day = null;
+
+            const daysRows = await loadDays(selected.event.id, c.id);
+            selected.days = daysRows.map((r) => r.day); // mantém só os ISO para path
+            renderDays(daysRows); // passa os objetos para render
+
+            efExistingDaysWrap.classList.remove("ef-hide"); // garante que apareça
+            setTarget();
+          });
+
+          efCams.appendChild(card);
+        }
+
+        // auto-seleciona o primeiro camarote
+        document.querySelector(".ef-cam")?.click();
+      }
+
+      function renderDays(rows) {
+        const ordered = [...rows].sort(
+          (a, b) => Date.parse(a.day) - Date.parse(b.day)
+        );
+        efDays.innerHTML = "";
+
+        // chip "Todos" (mantém igual) ...
+
+        for (const row of ordered) {
+          const iso = row.day;
+          const label = (row.day_label || "").trim();
+          const chip = document.createElement("div");
+          chip.className = "ef-chip";
+          chip.innerHTML = `${
+            label ? `<strong>${label}</strong> — ` : ""
+          }${fmtBR(iso)}`;
+          chip.onclick = async () => {
+            selected.day = iso;
+            document
+              .querySelectorAll(".ef-chip")
+              .forEach((x) => x.classList.remove("active"));
+            chip.classList.add("active");
+            await loadPhotosDay(iso);
+          };
+          efDays.appendChild(chip);
+        }
+      }
+
+      /* INIT */
+      async function initFilters() {
+        clearError();
+        const events = await loadEvents();
+        renderEvents(events);
+        if (!selected.event) return;
+        const cams = await loadCamarotes(selected.event.id);
+        renderCamarotes(cams);
+        const today = new Date().toISOString().slice(0, 10);
+        efDay.value = today;
+        selected.day = today;
+        setTarget();
+      }
+      efEvent.onchange = async (e) => {
+        const id = e.target.value;
+        selected.event = eventsMap.get(id) || null;
+        selected.camarote = null;
+        selected.days = [];
+        efCams.innerHTML = "";
+        efDays.innerHTML = "";
+        efExistingDaysWrap.classList.add("ef-hide");
+        setTarget();
+        if (!selected.event) return;
+        const cams = await loadCamarotes(selected.event.id);
+        renderCamarotes(cams);
+      };
+      efDay.onchange = () => {
+        selected.day = efDay.value || null;
+        setTarget();
+      };
+      efPickExisting.onclick = async () => {
+        if (!(selected.event && selected.camarote)) return;
+        const daysRows = await loadDays(
+          selected.event.id,
+          selected.camarote.id
+        );
+        selected.days = daysRows.map((r) => r.day);
+        renderDays(daysRows);
+      };
+
+      /* QUEUE + UPLOAD */
+      function addToQueue(files) {
+        for (const file of files) {
+          const el = document.createElement("div");
+          el.className = "ef-qitem";
+          const nameEl = document.createElement("div");
+          nameEl.className = "ef-qname";
+          nameEl.textContent = file.name;
+          const sizeEl = document.createElement("div");
+          sizeEl.className = "ef-qsize";
+          sizeEl.textContent = humanSize(file.size);
+          const statusEl = document.createElement("div");
+          statusEl.className = "ef-qstatus";
+          statusEl.textContent = "Pendente";
+          const bar = document.createElement("div");
+          bar.className = "ef-qbar";
+          const fill = document.createElement("i");
+          bar.appendChild(fill);
+          el.append(nameEl, sizeEl, statusEl, bar);
+          efQueue.appendChild(el);
+          queue.push({ file, el, bar: fill, statusEl, renamedName: null });
+        }
+        efStart.disabled = queue.length === 0;
+        efClear.disabled = queue.length === 0;
+      }
+      efPick.addEventListener("click", () => efFileInput.click());
+      efFileInput.addEventListener("change", (e) => {
+        if (!e.target.files?.length) return;
+        addToQueue(e.target.files);
+        efFileInput.value = "";
+      });
+      ["dragenter", "dragover"].forEach((t) =>
+        efDrop.addEventListener(t, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          efDrop.style.borderColor = "var(--primary)";
+        })
+      );
+      ["dragleave", "drop"].forEach((t) =>
+        efDrop.addEventListener(t, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          efDrop.style.borderColor = "var(--stroke2)";
+        })
+      );
+      efDrop.addEventListener("drop", (e) => {
+        const files = e.dataTransfer?.files;
+        if (files?.length) addToQueue(files);
+      });
+      efClear.addEventListener("click", () => {
+        queue = [];
+        efQueue.innerHTML = "";
+        efStart.disabled = true;
+        efClear.disabled = true;
+      });
+
+      efStart.addEventListener("click", async () => {
+        clearError();
+        if (!requireSelection()) {
+          alert("Selecione Evento, Camarote e Dia antes de enviar.");
+          return;
+        }
+        efStart.disabled = true;
+
+        const evPath =
+          selected.event.folder ||
+          selected.event.slug ||
+          slugify(selected.event.name);
+        const camPath =
+          selected.camarote.folder ||
+          selected.camarote.slug ||
+          slugify(selected.camarote.name);
+        const day = selected.day;
+
+        const wantCompress = efCompress.checked;
+        const maxSide = Math.max(
+          640,
+          Math.min(4096, parseInt(efMaxSide.value || "1600", 10))
+        );
+        const q = Math.max(
+          0.5,
+          Math.min(1, Number(efQuality.value || TARGET.qDefault))
+        );
+
+        for (const item of queue) {
+          const { file, statusEl, bar } = item;
+          statusEl.textContent = wantCompress
+            ? "Comprimindo..."
+            : "Preparando...";
+          bar.style.width = "10%";
+
+          let blob = file,
+            nameExt = null,
+            usedOriginal = true;
+          try {
+            if (wantCompress) {
+              const res = await compressImage(file, {
+                maxSide,
+                type: TARGET.type,
+                quality: q,
+              });
+              blob = res.blob;
+              nameExt = res.nameExt;
+              usedOriginal = res.usedOriginal;
+            }
+          } catch (e) {
+            console.warn("compress error:", e);
+            // segue com original
+            blob = file;
+            nameExt = null;
+            usedOriginal = true;
+          }
+
+          // nome final
+          const rename = !!efRename.checked;
+          const safeBase = file.name
+            .replace(/[^\w.\-]+/g, "_")
+            .replace(/\.[^/.]+$/, "");
+          const ext =
+            nameExt || (file.name.match(/\.[^.]+$/)?.[0] ?? TARGET.ext);
+          const targetName =
+            (rename ? `${Date.now()}-${safeBase}` : safeBase) + ext;
+          item.renamedName = targetName;
+
+          statusEl.textContent = `Enviando… ${
+            usedOriginal
+              ? "(original)"
+              : "(compactado " + humanSize(blob.size) + ")"
+          }`;
+          bar.style.width = "45%";
+
+          const path = `${evPath}/${camPath}/${day}/${targetName}`;
+          const { error } = await supabase.storage
+            .from(BUCKET)
+            .upload(path, blob, {
+              upsert: true,
+              cacheControl: "3600",
+              contentType: usedOriginal ? file.type : TARGET.type,
+            });
+          if (error) {
+            statusEl.innerHTML = `<span class="ef-qerr">Erro: ${error.message}</span>`;
+            bar.style.width = "0%";
+            continue;
+          }
+
+          bar.style.width = "100%";
+          statusEl.innerHTML = `<span class="ef-qok">OK</span> ${
+            !usedOriginal ? " · " + humanSize(blob.size) : ""
+          }`;
+        }
+
+        try {
+          await ensureAlbumRow(
+            selected.event.id,
+            selected.camarote.id,
+            selected.day
+          );
+        } catch (e) {
+          showError(`Registro do dia: ${e?.message || e}`);
+        }
+        alert("Upload concluído!");
+        efStart.disabled = false;
+      });
+
+      async function ensureAlbumRow(event_id, camarote_id, day) {
+        const { data: exists, error: selErr } = await supabase
+          .from("ef_albums")
+          .select("id")
+          .eq("event_id", event_id)
+          .eq("camarote_id", camarote_id)
+          .eq("day", day)
+          .limit(1);
+        if (selErr) {
+          showError(`Erro checando álbum: ${selErr.message}`);
+          return;
+        }
+        if (exists && exists.length) return;
+        const { error: insErr } = await supabase
+          .from("ef_albums")
+          .insert([{ event_id, camarote_id, day }]);
+        if (insErr && insErr.code !== "23505") {
+          showError(`Erro criando álbum: ${insErr.message}`);
+        }
+      }
+
+      /* boot */
+      window.addEventListener("load", getSessionGate);
+
+      function fmtBR(iso) {
+        // espera 'YYYY-MM-DD'
+        const [y, m, d] = (iso || "").split("-");
+        return d && m && y ? `${d}/${m}/${y}` : iso || "";
+      }
+    </script>
+  </body>
+</html>
