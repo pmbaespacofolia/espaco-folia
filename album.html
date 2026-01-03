@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Álbum • Espaço Folia / Passfúlia</title>
     <link rel="stylesheet" href="css/album.css" />
+    <style>
+      video {
+        transform: scaleX(-1); /* Espelhar a câmera */
+      }
+    </style>
   </head>
   <body style="background: #0b0b0b">
     <div class="ef-scope">
@@ -21,7 +26,7 @@
             <a class="ef-navlink ef-nav-upload ef-hide" href="upload.html"
               >Upload</a
             >
-            <a class="ef-navlink1" href="index.html">Página Incial</a>
+            <a class="ef-navlink1" href="index.html">Página Inicial</a>
           </nav>
 
           <div id="efUserBox" class="ef-userbox"></div>
@@ -29,7 +34,6 @@
       </header>
 
       <main class="ef-wrap">
-        <!-- LOGIN -->
         <section id="efAuth">
           <div class="ef-card" style="max-width: 640px; margin: 0 auto">
             <h2 style="margin: 0 0 10px; font-size: 18px">
@@ -75,9 +79,7 @@
           </div>
         </section>
 
-        <!-- APP -->
         <section id="efApp" class="ef-hide">
-          <!-- FILTROS -->
           <div class="ef-card">
             <div class="ef-row">
               <div>
@@ -96,7 +98,6 @@
                 <div id="efDays" class="ef-chips"></div>
               </div>
 
-              <!-- Mini face widget -->
               <div class="ef-face">
                 <div class="ef-facebar">
                   <div id="efAva" class="ef-ava"></div>
@@ -128,13 +129,29 @@
                 </div>
 
                 <div id="efPanel" class="ef-panel ef-hide">
-                  <div style="margin-bottom: 8px">
-                    <video id="efVideo" autoplay muted playsinline></video>
-                    <canvas id="efCanvas" class="ef-hide"></canvas>
+                  <div style="margin-bottom: 8px; position: relative">
+                    <video
+                      id="efVideo"
+                      autoplay
+                      muted
+                      playsinline
+                      style="width: 100%; border-radius: 8px"
+                    ></video>
+                    <canvas
+                      id="efCanvas"
+                      class="ef-hide"
+                      style="
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        border-radius: 8px;
+                      "
+                    ></canvas>
                   </div>
                   <div style="display: flex; gap: 8px">
                     <button id="efCam" class="ef-btn sm" type="button">
-                      Abrir câmera
+                      Ligar Câmera
                     </button>
                     <button
                       id="efShot"
@@ -142,10 +159,10 @@
                       type="button"
                       disabled
                     >
-                      Capturar selfie
+                      Capturar
                     </button>
                     <button
-                      id="efClose"
+                      id="efClosePanel"
                       class="ef-btn sm"
                       type="button"
                       style="margin-left: auto"
@@ -154,27 +171,25 @@
                     </button>
                   </div>
                   <div class="ef-note">
-                    * Reconhecimento ocorre localmente no navegador
-                    (face-api.js)
+                    * O reconhecimento roda no seu navegador. Ative o CORS no
+                    Supabase.
                   </div>
                 </div>
               </div>
             </div>
 
             <div class="ef-note">
-              Estrutura no bucket <b>ef-photos</b>:
+              Estrutura no bucket:
               <code>/[evento]/[camarote]/[YYYY-MM-DD]/arquivo.jpg</code>
             </div>
           </div>
 
-          <!-- LISTA -->
           <div id="efGrid" class="ef-grid" style="margin-top: 12px"></div>
           <div id="efEmpty" class="ef-empty ef-hide">
             Sem imagens nessa seleção.
           </div>
         </section>
 
-        <!-- MODAL DE VISUALIZAÇÃO -->
         <div id="efModalWrap" class="ef-modal-wrap ef-hide">
           <div class="ef-modal">
             <div class="ef-modal-head">
@@ -196,7 +211,6 @@
       </main>
     </div>
 
-    <!-- libs -->
     <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
     <script type="module">
       import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -206,11 +220,9 @@
       const SUPABASE_ANON_KEY =
         "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5anFhcGJ1YWFpdXdiZnFmaXh0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjcyOTk0MjEsImV4cCI6MjA4Mjg3NTQyMX0.dFBXTZbgqn3nVqzWmWzbRE7N2I0Z08bBWmC7qxyXhfM";
       const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
       const BUCKET = "ef-photos";
       const MODELS_URL =
         "https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/weights";
-      const MATCH_THRESHOLD = 0.49;
       /* ================== */
 
       /* DOM */
@@ -223,31 +235,30 @@
         efLogin = $("#efLogin"),
         efSignup = $("#efSignup"),
         efAuthMsg = $("#efAuthMsg");
-
       const efEvent = $("#efEvent"),
         efCams = $("#efCams"),
         efDays = $("#efDays"),
         efGrid = $("#efGrid"),
         efEmpty = $("#efEmpty");
 
-      const efModalWrap = $("#efModalWrap");
-      const efModalImg = $("#efModalImg");
-      const efModalClose = $("#efModalClose");
-      const efModalDownload = $("#efModalDownload");
-      const efModalTitle = $("#efModalTitle");
-
-      // face
+      // Face Elements
       const efPanel = $("#efPanel"),
         efOpen = $("#efOpen"),
-        efClose = $("#efClose"),
-        efCam = $("#efCam"),
+        efClosePanel = $("#efClosePanel");
+      const efCam = $("#efCam"),
         efShot = $("#efShot"),
         efFind = $("#efFind"),
-        efClear = $("#efClear"),
-        efFaceStatus = $("#efFaceStatus"),
-        efAva = $("#efAva");
-      const video = $("#efVideo"),
+        efClear = $("#efClear");
+      const efFaceStatus = $("#efFaceStatus"),
+        video = $("#efVideo"),
         canvas = $("#efCanvas");
+
+      // Modal
+      const efModalWrap = $("#efModalWrap"),
+        efModalImg = $("#efModalImg"),
+        efModalClose = $("#efModalClose"),
+        efModalDownload = $("#efModalDownload"),
+        efModalTitle = $("#efModalTitle");
 
       /* STATE */
       let loadedModels = false,
@@ -255,6 +266,180 @@
         refDescriptor = null;
       let eventsMap = new Map();
       let selected = { event: null, camarote: null, day: null, days: [] };
+
+      /* ================== FACE RECOGNITION LOGIC =================== */
+
+      // 1. Carregar Modelos e Abrir Câmera
+      efCam.onclick = async () => {
+        efFaceStatus.textContent = "Carregando IA...";
+        await ensureModels();
+        efFaceStatus.textContent = "Iniciando câmera...";
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "user" },
+          });
+          video.srcObject = stream;
+          video.onloadedmetadata = () => {
+            video.play();
+            efShot.disabled = false;
+            efFaceStatus.textContent = "Câmera ativa";
+          };
+        } catch (err) {
+          alert("Erro na câmera: " + err.message);
+        }
+      };
+
+      // 2. Tirar Foto (Selfie) e detectar rosto
+      efShot.onclick = async () => {
+        if (!video.srcObject) return;
+        efFaceStatus.textContent = "Analisando rosto...";
+
+        // Detecta rosto único na webcam
+        const detection = await faceapi
+          .detectSingleFace(video, new faceapi.TinyFaceDetectorOptions())
+          .withFaceLandmarks()
+          .withFaceDescriptor();
+
+        if (!detection) {
+          alert("Nenhum rosto detectado. Enquadre melhor e verifique a luz.");
+          efFaceStatus.textContent = "Tente novamente";
+          return;
+        }
+
+        refDescriptor = detection.descriptor;
+
+        // Desenha frame no canvas para o usuário ver a foto capturada
+        canvas.classList.remove("ef-hide");
+        const dims = { width: video.videoWidth, height: video.videoHeight };
+        faceapi.matchDimensions(canvas, dims);
+        canvas.getContext("2d").drawImage(video, 0, 0, dims.width, dims.height);
+
+        // Para a câmera
+        stream.getTracks().forEach((t) => t.stop());
+        video.srcObject = null;
+
+        efFaceStatus.textContent = "Rosto capturado!";
+        efFaceStatus.style.color = "#4caf50";
+        efFind.disabled = false;
+        efClear.disabled = false;
+        efShot.disabled = true;
+      };
+
+      // 3. Procurar no Grid
+      efFind.onclick = async () => {
+        if (!refDescriptor) return;
+
+        const thumbs = document.querySelectorAll(".ef-thumb");
+        if (thumbs.length === 0) {
+          alert("Nenhuma foto carregada na tela para procurar.");
+          return;
+        }
+
+        efFind.textContent = "Procurando...";
+        efFind.disabled = true;
+        let foundCount = 0;
+
+        // Configura a sensibilidade (0.45 é bom)
+        const faceMatcher = new faceapi.FaceMatcher(refDescriptor, 0.45);
+
+        for (const card of thumbs) {
+          const url = card.dataset.url;
+
+          try {
+            // === O TRUQUE DO BLOB (Ignora CORS) ===
+            // 1. Baixa a imagem como dado bruto
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) throw new Error("Falha no download");
+            const blob = await res.blob();
+
+            // 2. Cria uma URL interna temporária
+            const objectUrl = URL.createObjectURL(blob);
+
+            // 3. Cria a imagem usando essa URL interna
+            const imgEl = new Image();
+            imgEl.src = objectUrl;
+            await new Promise((resolve, reject) => {
+              imgEl.onload = resolve;
+              imgEl.onerror = reject;
+            });
+            // =======================================
+
+            // Detecta rostos na imagem da memória
+            const detections = await faceapi
+              .detectAllFaces(imgEl, new faceapi.TinyFaceDetectorOptions())
+              .withFaceLandmarks()
+              .withFaceDescriptors();
+
+            // Limpa a memória
+            URL.revokeObjectURL(objectUrl);
+
+            let isMatch = false;
+            for (const d of detections) {
+              const match = faceMatcher.findBestMatch(d.descriptor);
+              if (match.label !== "unknown") {
+                isMatch = true;
+                break;
+              }
+            }
+
+            if (isMatch) {
+              foundCount++;
+              card.style.display = "block";
+              card.classList.add("match");
+              card.style.border = "3px solid #ff2d55"; // Reforço visual
+            } else {
+              card.style.display = "none";
+            }
+          } catch (err) {
+            console.warn("Pulei uma foto por erro de leitura:", url);
+          }
+        }
+
+        efFind.textContent = "Procurar";
+        efFind.disabled = false;
+
+        if (foundCount === 0) {
+          alert("Não encontramos fotos suas nesta seleção.");
+          thumbs.forEach((c) => {
+            c.style.display = "block";
+            c.style.border = "1px solid var(--stroke2)";
+          });
+        } else {
+          alert(`Encontramos ${foundCount} fotos suas!`);
+          efPanel.classList.add("ef-hide");
+        }
+      };
+      // 4. Limpar e Resetar
+      efClear.onclick = () => {
+        refDescriptor = null;
+        efFaceStatus.textContent = "Nenhuma selfie";
+        efFaceStatus.style.color = "";
+        canvas.classList.add("ef-hide");
+        canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+
+        efShot.disabled = true;
+        efFind.disabled = true;
+        efClear.disabled = true;
+
+        document.querySelectorAll(".ef-thumb").forEach((c) => {
+          c.style.display = "block";
+          c.style.border = "1px solid var(--stroke2)";
+          const b = c.querySelector(".my-badge");
+          if (b) b.remove();
+        });
+      };
+
+      // Controles do Painel
+      efOpen.onclick = () => efPanel.classList.toggle("ef-hide");
+      efClosePanel.onclick = () => {
+        efPanel.classList.add("ef-hide");
+        if (stream) {
+          stream.getTracks().forEach((t) => t.stop());
+          video.srcObject = null;
+        }
+      };
+
+      /* ================== SUPABASE LOGIC =================== */
 
       /* HELPERS */
       function renderUserBoxSync(email, avatarUrl) {
@@ -292,7 +477,7 @@
         efAuth.classList.add("ef-hide");
         efApp.classList.remove("ef-hide");
         renderUserBox(session.user);
-        setNavAccess(session.user); // mostra/oculta "Upload" conforme role
+        setNavAccess(session.user);
       }
       function showLogin() {
         efAuth.classList.remove("ef-hide");
@@ -339,12 +524,12 @@
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, "-")
           .replace(/^-+|-+$/g, "");
-
       function fmtBR(iso) {
         const [y, m, d] = (iso || "").split("-");
         return d && m && y ? `${d}/${m}/${y}` : iso || "";
       }
 
+      /* MODAL */
       function openModal(url, name = "foto.jpg") {
         efModalImg.src = url;
         efModalTitle.textContent = name;
@@ -358,10 +543,7 @@
         const name = efModalDownload.getAttribute("download") || "foto.jpg";
         if (!url) return;
         try {
-          const res = await fetch(url, {
-            credentials: "omit",
-            referrerPolicy: "no-referrer",
-          });
+          const res = await fetch(url);
           const blob = await res.blob();
           const objectUrl = URL.createObjectURL(blob);
           const a = document.createElement("a");
@@ -387,7 +569,7 @@
         if (e.key === "Escape") closeModal();
       });
 
-      /* AUTH */
+      /* AUTH LISTENERS */
       async function getSession() {
         const {
           data: { session },
@@ -415,9 +597,7 @@
         const email = efEmail.value.trim(),
           password = efPass.value.trim();
         const { error } = await supabase.auth.signUp({ email, password });
-        efAuthMsg.textContent = error
-          ? error.message
-          : "Verifique seu e-mail para confirmar a conta.";
+        efAuthMsg.textContent = error ? error.message : "Verifique seu e-mail.";
       };
 
       /* DATA LOADERS */
@@ -426,10 +606,7 @@
           .from("ef_events")
           .select("*")
           .order("created_at", { ascending: false });
-        if (error) {
-          console.warn(error);
-          return [];
-        }
+        if (error) return [];
         return data || [];
       }
       async function loadCamarotes(event_id) {
@@ -438,13 +615,9 @@
           .select("*")
           .eq("event_id", event_id)
           .order("name");
-        if (error) {
-          console.warn(error);
-          return [];
-        }
+        if (error) return [];
         return data || [];
       }
-      // === loadDays com fallback quando day_label não existir
       async function loadDays(event_id, camarote_id) {
         let { data, error } = await supabase
           .from("ef_albums")
@@ -452,9 +625,7 @@
           .eq("event_id", event_id)
           .eq("camarote_id", camarote_id)
           .order("day", { ascending: true });
-
         if (error) {
-          console.warn("[loadDays] fallback sem day_label:", error.message);
           const res = await supabase
             .from("ef_albums")
             .select("day")
@@ -466,14 +637,14 @@
         return data || [];
       }
 
-      /* RENDER */
+      /* RENDERS */
       function renderEvents(list) {
         eventsMap.clear();
         efEvent.innerHTML = "";
         if (!list.length) {
           const opt = document.createElement("option");
           opt.value = "";
-          opt.textContent = "— crie um evento em ef_events —";
+          opt.textContent = "— Sem eventos —";
           efEvent.appendChild(opt);
           selected.event = null;
           return;
@@ -492,7 +663,7 @@
       function renderCamarotes(list) {
         efCams.innerHTML = "";
         if (!list.length) {
-          efCams.innerHTML = `<div class="ef-muted">Sem camarotes neste evento.</div>`;
+          efCams.innerHTML = `<div class="ef-muted">Sem camarotes.</div>`;
           return;
         }
         for (const c of list) {
@@ -519,11 +690,9 @@
             card.classList.add("active");
             selected.camarote = c;
             selected.day = null;
-
             const dayRows = await loadDays(selected.event.id, c.id);
-            selected.days = dayRows.map((r) => r.day); // mantém array de ISO para paths
+            selected.days = dayRows.map((r) => r.day);
             renderDays(dayRows);
-
             await loadPhotosAllDays();
           });
           efCams.appendChild(card);
@@ -532,12 +701,9 @@
 
       function renderDays(rows) {
         efDays.innerHTML = "";
-
         const ordered = (rows || [])
           .slice()
           .sort((a, b) => a.day.localeCompare(b.day));
-
-        // chip "Todos"
         const all = document.createElement("div");
         all.className = "ef-chip" + (selected.day ? "" : " active");
         all.textContent = "Todos";
@@ -550,12 +716,9 @@
           await loadPhotosAllDays();
         };
         efDays.appendChild(all);
-
-        // chips por dia
         for (const row of ordered) {
-          const iso = row.day; // 'YYYY-MM-DD'
+          const iso = row.day;
           const label = (row.day_label || "").trim();
-
           const chip = document.createElement("div");
           chip.className = "ef-chip";
           chip.innerHTML = `${
@@ -603,15 +766,7 @@
         }
         efEmpty.classList.add("ef-hide");
         for (const p of items) {
-          const card = document.createElement("div");
-          card.className = "ef-thumb";
-          const img = new Image();
-          img.loading = "lazy";
-          img.src = publicUrl(p);
-          card.dataset.url = img.src;
-          card.dataset.name = p.split("/").pop();
-          card.appendChild(img);
-          efGrid.appendChild(card);
+          renderThumb(p, publicUrl(p));
         }
       }
 
@@ -632,25 +787,28 @@
           efGrid.innerHTML = "";
           efEmpty.classList.remove("ef-hide");
           efEmpty.textContent = error
-            ? "Erro ao listar: " + error.message
-            : "Sem imagens nesse dia.";
+            ? "Erro: " + error.message
+            : "Sem imagens.";
           return;
         }
         efEmpty.classList.add("ef-hide");
         efGrid.innerHTML = "";
         for (const f of files) {
           if (f.name.startsWith(".")) continue;
-          const card = document.createElement("div");
-          card.className = "ef-thumb";
-          const img = new Image();
-          img.loading = "lazy";
-          const path = `${base}/${f.name}`;
-          img.src = publicUrl(path);
-          card.dataset.url = img.src;
-          card.dataset.name = f.name;
-          card.appendChild(img);
-          efGrid.appendChild(card);
+          renderThumb(f.name, publicUrl(`${base}/${f.name}`));
         }
+      }
+
+      function renderThumb(name, url) {
+        const card = document.createElement("div");
+        card.className = "ef-thumb";
+        const img = new Image();
+        img.loading = "lazy";
+        img.src = url;
+        card.dataset.url = img.src;
+        card.dataset.name = name.split("/").pop();
+        card.appendChild(img);
+        efGrid.appendChild(card);
       }
 
       efGrid.addEventListener("click", (e) => {
@@ -661,45 +819,33 @@
         if (url) openModal(url, name);
       });
 
-      /* ROLES -> MENU */
       async function getUserRoles(userId) {
         try {
-          const { data, error } = await supabase
+          const { data } = await supabase
             .from("ef_user_roles")
             .select("role")
             .eq("user_id", userId);
-          if (error) {
-            console.warn("roles error:", error.message);
-            return [];
-          }
           return (data || []).map((r) => r.role);
-        } catch (e) {
-          console.warn("roles exception:", e);
+        } catch {
           return [];
         }
       }
       async function setNavAccess(user) {
-        const link = document.querySelector(".ef-nav-upload");
-        if (!link) return;
-        link.classList.add("ef-hide"); // padrão: escondido
-        if (!user) return; // não logado
+        const link = $(".ef-nav-upload");
+        if (!link || !user) return;
         const roles = await getUserRoles(user.id);
-        const allowed = roles.some((r) =>
-          ["admin", "staff", "photographer"].includes(r)
-        );
-        if (allowed) link.classList.remove("ef-hide");
+        if (roles.some((r) => ["admin", "staff", "photographer"].includes(r)))
+          link.classList.remove("ef-hide");
       }
 
-      /* INIT */
       async function initFilters() {
         const events = await loadEvents();
         renderEvents(events);
         if (!selected.event) return;
         const cams = await loadCamarotes(selected.event.id);
         renderCamarotes(cams);
-        document.querySelector(".ef-cam")?.click(); // auto-seleciona
+        document.querySelector(".ef-cam")?.click();
       }
-
       efEvent.onchange = async (e) => {
         const id = e.target.value;
         selected.event = eventsMap.get(id) || null;
@@ -713,7 +859,7 @@
         if (!selected.event) return;
         const cams = await loadCamarotes(selected.event.id);
         renderCamarotes(cams);
-        document.querySelector(".ef-cam")?.click(); // garante exibição dos dias ao trocar evento
+        document.querySelector(".ef-cam")?.click();
       };
 
       window.addEventListener("load", async () => {

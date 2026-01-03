@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Criador de Bucket Automático (Corrigido)</title>
+  </head>
+  <body
+    style="background: #222; color: #fff; padding: 20px; font-family: monospace"
+  >
+    <h2>Script de Correção Automática:</h2>
+    <div id="status">Iniciando...</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      // === SEUS DADOS CORRIGIDOS ===
+      // A URL correta da API (não a do painel):
+      const SUPABASE_URL = "https://hyjqapbuaaiuwbfqfixt.supabase.co";
+
+      const SERVICE_KEY =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5anFhcGJ1YWFpdXdiZnFmaXh0Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2NzI5OTQyMSwiZXhwIjoyMDgyODc1NDIxfQ.b8dG8IvkWAsmOkj5OU0AjkLbe-4XRQn1tMgRs09jy0c";
+
+      const BUCKET_NAME = "ef-photos";
+      // ======================================================
+
+      const tela = document.getElementById("status");
+      // Cria o cliente
+      const client = supabase.createClient(SUPABASE_URL, SERVICE_KEY);
+
+      function log(msg, color = "white") {
+        tela.innerHTML += `<br><span style="color:${color}">${msg}</span>`;
+      }
+
+      async function run() {
+        try {
+          log("1. Verificando se o bucket existe...", "cyan");
+
+          // Tenta pegar o bucket
+          const { data: bucket, error } = await client.storage.getBucket(
+            BUCKET_NAME
+          );
+
+          // Se der erro de "não encontrado", criamos
+          if (error && error.message && error.message.includes("not found")) {
+            log("⚠️ O bucket NÃO existe neste projeto.", "yellow");
+            log("2. Criando o bucket 'ef-photos' do zero...", "cyan");
+
+            // CRIA O BUCKET JÁ COM CORS CONFIGURADO
+            const { data: newBucket, error: createError } =
+              await client.storage.createBucket(BUCKET_NAME, {
+                public: true,
+                allowedOrigins: ["*"], // CORS AQUI
+                fileSizeLimit: null,
+              });
+
+            if (createError) {
+              log("❌ Erro ao criar bucket: " + createError.message, "red");
+              console.error(createError);
+            } else {
+              log("✅ SUCESSO! Bucket criado e configurado.", "#4caf50");
+              log(
+                "Agora o seu site vai funcionar (mas o bucket está vazio, faça upload das fotos).",
+                "white"
+              );
+            }
+          } else if (bucket) {
+            // Se o bucket já existe, só atualiza o CORS
+            log("ℹ️ O bucket já existe. Atualizando CORS...", "cyan");
+            const { error: updateError } = await client.storage.updateBucket(
+              BUCKET_NAME,
+              {
+                public: true,
+                allowedOrigins: ["*"],
+              }
+            );
+
+            if (updateError)
+              log("❌ Erro update: " + updateError.message, "red");
+            else log("✅ SUCESSO! CORS atualizado.", "#4caf50");
+          } else {
+            // Caso caia aqui, houve algum outro erro na verificação
+            log("❌ Erro desconhecido ao verificar bucket.", "red");
+            if (error) log(error.message, "red");
+          }
+        } catch (e) {
+          log("❌ Erro Crítico: " + e.message, "red");
+        }
+      }
+      run();
+    </script>
+  </body>
+</html>
