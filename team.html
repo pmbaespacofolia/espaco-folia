@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Equipe • Espaço Folia</title>
+    <link rel="stylesheet" href="css/album.css" />
+    <link rel="stylesheet" href="css/upload.css" />
+    <link rel="stylesheet" href="css/team.css" />
+  </head>
+  <body>
+    <div class="ef-scope">
+      <header class="ef-top">
+        <div class="ef-topin">
+          <a class="ef-brand" href="index.html">Espaço Folia</a>
+
+          <button id="efBurger" class="ef-burger">☰</button>
+
+          <nav id="efNav" class="ef-nav">
+            <a class="ef-navlink" href="album.html">Álbum</a>
+            <a class="ef-navlink" href="upload.html">Upload</a>
+            <a class="ef-navlink active" href="team.html">Equipe</a>
+            <a class="ef-navlink1" href="index.html">Início</a>
+          </nav>
+
+          <div id="efUserBox" class="ef-userbox"></div>
+        </div>
+      </header>
+
+      <main class="ef-wrap">
+        <div
+          id="efMsg"
+          class="ef-hide"
+          style="
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+          "
+        ></div>
+
+        <section class="ef-upload-layout" style="padding-top: 0">
+          <div
+            class="ef-config-panel"
+            style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))"
+          >
+            <div class="ef-field">
+              <label class="ef-label">E-mail do Membro</label>
+              <input
+                id="newEmail"
+                type="email"
+                class="ef-custom-input"
+                placeholder="nome@exemplo.com"
+              />
+            </div>
+
+            <div class="ef-field">
+              <label class="ef-label">Senha Inicial</label>
+              <input
+                id="newPass"
+                type="text"
+                class="ef-custom-input"
+                placeholder="Mínimo 6 dígitos"
+              />
+            </div>
+
+            <div class="ef-field">
+              <label class="ef-label">Cargo</label>
+              <select id="newRole" class="ef-custom-input">
+                <option value="staff">Staff</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+
+            <div class="ef-field">
+              <button
+                id="btnCreate"
+                class="ef-btn primary"
+                style="height: 42px; margin-top: auto"
+              >
+                Adicionar
+              </button>
+            </div>
+          </div>
+
+          <div class="ef-card">
+            <h3 style="margin: 0 0 20px 0; color: #fff; font-size: 1.1rem">
+              Membros da Equipe
+            </h3>
+            <div id="userList">
+              <div style="color: #666; text-align: center; padding: 20px">
+                Carregando lista...
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module">
+      import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+      const SUPABASE_URL = "https://hyjqapbuaaiuwbfqfixt.supabase.co";
+      const SUPABASE_ANON_KEY =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5anFhcGJ1YWFpdXdiZnFmaXh0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjcyOTk0MjEsImV4cCI6MjA4Mjg3NTQyMX0.dFBXTZbgqn3nVqzWmWzbRE7N2I0Z08bBWmC7qxyXhfM";
+
+      // 1. Cliente Principal (Usa o Login do Admin)
+      const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      // 2. Cliente Secundário (ISOLADO para criação de usuário)
+      // Adicionamos 'storageKey' e 'detectSessionInUrl' para evitar conflito com o Admin
+      const tempSupabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false,
+          detectSessionInUrl: false, // Não rouba a sessão da URL
+          storageKey: "temp_auth_creation", // Usa uma chave separada no navegador
+        },
+      });
+
+      const $ = (q) => document.querySelector(q);
+      const el = {
+        list: $("#userList"),
+        email: $("#newEmail"),
+        pass: $("#newPass"),
+        role: $("#newRole"),
+        btn: $("#btnCreate"),
+        msg: $("#efMsg"),
+        box: $("#efUserBox"),
+      };
+
+      let currentUser = null;
+
+      // === 1. CRIAR USUÁRIO ===
+      el.btn.onclick = async () => {
+        // Remove espaços das pontas E de dentro do texto (previne erros de digitação)
+        const email = el.email.value.replace(/\s/g, "").toLowerCase();
+        const password = el.pass.value.trim();
+        const role = el.role.value;
+
+        if (!email || password.length < 6)
+          return alert("Preencha e-mail e senha (mín 6 caracteres).");
+
+        el.btn.textContent = "Criando...";
+        el.btn.disabled = true;
+
+        // A. Cria no Auth (usando cliente temporário ISOLADO)
+        const { data: authData, error: authError } =
+          await tempSupabase.auth.signUp({ email, password });
+
+        if (authError) {
+          console.error(authError);
+          feedback("Erro Auth: " + authError.message, true);
+          resetBtn();
+          return;
+        }
+
+        if (authData.user) {
+          // B. Registra na tabela de cargos (usando cliente Admin PRINCIPAL)
+          const { error: dbError } = await supabase
+            .from("ef_user_roles")
+            .insert({
+              user_id: authData.user.id,
+              role: role,
+              email: email,
+            });
+
+          if (dbError) {
+            console.error(dbError);
+            feedback("Erro Banco: " + dbError.message, true);
+          } else {
+            feedback(`Usuário ${email} criado com sucesso!`, false);
+            el.email.value = "";
+            el.pass.value = "";
+            loadUsers();
+          }
+        } else {
+          feedback("Erro desconhecido: Usuário não retornado.", true);
+        }
+        resetBtn();
+      };
+
+      function resetBtn() {
+        el.btn.textContent = "Adicionar";
+        el.btn.disabled = false;
+      }
+      function feedback(txt, isErr) {
+        el.msg.textContent = txt;
+        el.msg.style.background = isErr ? "#290000" : "#00290f";
+        el.msg.style.color = isErr ? "#ff8080" : "#80ffaa";
+        el.msg.classList.remove("ef-hide");
+        setTimeout(() => el.msg.classList.add("ef-hide"), 5000);
+      }
+
+      // === 2. LISTAR EQUIPE ===
+      async function loadUsers() {
+        const { data, error } = await supabase
+          .from("ef_user_roles")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (error)
+          return (el.list.innerHTML = `<div style="color:#ff5252">Erro ao carregar: ${error.message}</div>`);
+
+        el.list.innerHTML = "";
+        if (!data || data.length === 0)
+          return (el.list.innerHTML = `<div style="color:#666;text-align:center">Nenhum membro encontrado.</div>`);
+
+        data.forEach((u) => {
+          const isMe = u.user_id === currentUser.id;
+          const item = document.createElement("div");
+          item.className = "ef-user-card";
+          item.innerHTML = `
+               <div class="ef-user-info">
+                  <div class="ef-user-email">${
+                    u.email || "Email não registrado"
+                  }</div>
+                  <div class="ef-user-badge ${u.role}">${u.role}</div>
+               </div>
+               ${
+                 !isMe
+                   ? `<button class="ef-btn-icon" onclick="removeUser('${u.user_id}')" title="Remover">✕</button>`
+                   : ""
+               }
+            `;
+          el.list.appendChild(item);
+        });
+      }
+
+      // === 3. REMOVER USUÁRIO ===
+      window.removeUser = async (id) => {
+        if (!confirm("Remover este usuário da equipe? Ele perderá o acesso."))
+          return;
+
+        const { error } = await supabase
+          .from("ef_user_roles")
+          .delete()
+          .eq("user_id", id);
+
+        if (error) alert("Erro: " + error.message);
+        else loadUsers();
+      };
+
+      // === INIT & MENU MOBILE ===
+      window.onload = async () => {
+        // Lógica do Menu Sanduíche
+        const btnBurger = document.getElementById("efBurger");
+        const navMenu = document.getElementById("efNav");
+        const userBox = document.getElementById("efUserBox");
+        if (btnBurger) {
+          btnBurger.onclick = () => {
+            navMenu.classList.toggle("show");
+            userBox.classList.toggle("show");
+            btnBurger.textContent = navMenu.classList.contains("show")
+              ? "✕"
+              : "☰";
+          };
+        }
+
+        // Auth Check
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        if (!session) {
+          location.href = "upload.html";
+          return;
+        }
+
+        const { data: role } = await supabase
+          .from("ef_user_roles")
+          .select("role")
+          .eq("user_id", session.user.id)
+          .single();
+
+        if (!role || role.role !== "admin") {
+          alert("Acesso restrito a Administradores.");
+          location.href = "index.html";
+          return;
+        }
+
+        currentUser = session.user;
+        // Exibe usuário no menu
+        el.box.innerHTML = `<span>${session.user.email}</span> <button id="efOut" class="ef-btn sm" style="margin-left:10px">Sair</button>`;
+        $("#efOut").onclick = async () => {
+          await supabase.auth.signOut();
+          location.reload();
+        };
+
+        loadUsers();
+      };
+    </script>
+  </body>
+</html>
