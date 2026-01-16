@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: camarote-pmba
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules # Evita sobrescrever node_modules do container com o local
+    restart: unless-stopped
+    # Variáveis de ambiente podem ser passadas aqui se necessário
+    # environment:
+    #   - VITE_SUPABASE_URL=...

@@ -1,0 +1,20 @@
+# Usa uma imagem leve do Node.js (versão 20 Alpine)
+FROM node:20-alpine
+
+# Define o diretório de trabalho dentro do container
+WORKDIR /app
+
+# Copia o arquivo de definição de dependências
+COPY package.json ./
+
+# Instala as dependências do projeto
+RUN npm install
+
+# Copia o restante dos arquivos do projeto
+COPY . .
+
+# Expõe a porta 5173 (padrão do Vite)
+EXPOSE 5173
+
+# Comando para iniciar o servidor de desenvolvimento
+CMD ["npm", "run", "dev"]
